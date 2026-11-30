@@ -1,0 +1,984 @@
+{
+ "version": 2,
+ "notes": "Waypoint trip data. Each city has its scene file, light and camera settings, landmarks, its main airport and a typical hotel rate. A landmark's pin is a 3D position in the scene (three.js units). price is per person in the city's currency; usdPerUnit converts it to US dollars. flights lists one-way economy fares between cities, from public fare pages, checked on flightsCheckedOn.",
+ "ratesCheckedOn": "2026-11-18",
+ "ratesSource": "Bank of Japan daily FX table, Nov 18, 2026 (USD/JPY 159.5, EUR/USD 1.10); quetzal at Q7.75 per US dollar (Living in Guatemala, 2026)",
+ "hoursPerDay": 8,
+ "defaultBudgetUSD": 3000,
+ "cities": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "country": "United States",
+   "lat": 40.71,
+   "lon": -74.01,
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "usdPerUnit": 1.0,
+   "hour": "Night",
+   "glass": "dark",
+   "poster": "new-york.webp",
+   "scene": {
+    "model": "new-york.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#F4A167"
+     ],
+     [
+      0.06,
+      "#F4A167"
+     ],
+     [
+      0.2,
+      "#9A78A8"
+     ],
+     [
+      0.4,
+      "#3F56A6"
+     ],
+     [
+      0.75,
+      "#1B2A63"
+     ],
+     [
+      1.0,
+      "#1B2A63"
+     ]
+    ],
+    "fog": {
+     "color": "#55557F",
+     "density": 0.0016
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.45,
+     "radius": 0.45,
+     "threshold": 0.95
+    },
+    "camera": {
+     "position": [
+      1.0,
+      3.0,
+      74.0
+     ],
+     "target": [
+      2.0,
+      13.0,
+      -20.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "lights": [
+     {
+      "color": "#FF8F4F",
+      "intensity": 5.0,
+      "from": [
+       -0.25,
+       0.06,
+       -1.0
+      ]
+     },
+     {
+      "color": "#6F84E0",
+      "intensity": 0.6,
+      "from": [
+       -0.35,
+       0.55,
+       1.0
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#6F84E0",
+     "ground": "#3A2A20",
+     "intensity": 0.4
+    }
+   },
+   "landmarks": [
+    {
+     "id": "one-wtc",
+     "name": "One World Observatory",
+     "kind": "Observation deck",
+     "about": "The top of One World Trade Center. Floors 100 to 102, with views over the harbor and Brooklyn.",
+     "pin": [
+      -4,
+      50,
+      -22
+     ],
+     "hours": 1.5,
+     "price": 44,
+     "priceNote": "Standard adult ticket, from $44",
+     "source": "https://www.oneworldobservatory.com/buy-tickets"
+    },
+    {
+     "id": "empire-state",
+     "name": "Empire State Building",
+     "kind": "Observation deck",
+     "about": "The open-air 86th floor deck, plus the museum on the 2nd floor.",
+     "pin": [
+      9,
+      38,
+      -34
+     ],
+     "hours": 1.5,
+     "price": 48,
+     "priceNote": "Standard 86th floor adult ticket, from about $48",
+     "source": "https://thebettervacation.com/empire-state-building/amp/"
+    },
+    {
+     "id": "chrysler",
+     "name": "Chrysler Building",
+     "kind": "Art Deco lobby",
+     "about": "No observation deck. The lobby is open on weekdays and the crown is best seen from Lexington Avenue.",
+     "pin": [
+      17,
+      33,
+      -40
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free"
+    },
+    {
+     "id": "brooklyn-bridge",
+     "name": "Brooklyn Bridge",
+     "kind": "Walk",
+     "about": "Walk the pedestrian path from Manhattan to DUMBO. About 30 to 40 minutes at a slow pace.",
+     "pin": [
+      13,
+      22,
+      22
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 46
+    },
+    {
+     "id": "statue-of-liberty",
+     "name": "Statue of Liberty",
+     "kind": "Monument",
+     "about": "The copper statue on Liberty Island. The ferry from Battery Park also stops at Ellis Island and its immigration museum, so plan for most of a day.",
+     "pin": [
+      -40,
+      13,
+      4
+     ],
+     "hours": 4.0,
+     "price": 26,
+     "priceNote": "General admission ferry, $26",
+     "viewDistance": 40,
+     "source": "https://statuecitycruises.com/faq"
+    },
+    {
+     "id": "staten-island-ferry",
+     "name": "Staten Island Ferry",
+     "kind": "Boat ride",
+     "about": "The orange commuter ferry runs around the clock between Whitehall and St. George and passes the Statue of Liberty both ways.",
+     "pin": [
+      -14,
+      6,
+      20
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free, no ticket needed",
+     "viewDistance": 36
+    }
+   ],
+   "airport": "JFK",
+   "stay": {
+    "nightlyUSD": 358,
+    "what": "3-star hotel, average night",
+    "source": "https://www.kayak.com/New-York-Hotels_3-stars.Hts.15830.hotel.ksp",
+    "search": "New-York,New-York"
+   }
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "localName": "東京",
+   "country": "Japan",
+   "lat": 35.68,
+   "lon": 139.69,
+   "timeZone": "Asia/Tokyo",
+   "currency": "JPY",
+   "usdPerUnit": 0.00627,
+   "hour": "Dusk",
+   "glass": "dark",
+   "poster": "tokyo.webp",
+   "scene": {
+    "model": "tokyo.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#F0B7A6"
+     ],
+     [
+      0.04,
+      "#F0B7A6"
+     ],
+     [
+      0.16,
+      "#D99AA6"
+     ],
+     [
+      0.42,
+      "#C98AA6"
+     ],
+     [
+      0.7,
+      "#7E6FA3"
+     ],
+     [
+      1.0,
+      "#7E6FA3"
+     ]
+    ],
+    "fog": {
+     "color": "#B79AB6",
+     "density": 0.0018
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.45,
+     "radius": 0.45,
+     "threshold": 0.95
+    },
+    "camera": {
+     "position": [
+      -2.0,
+      3.0,
+      72.0
+     ],
+     "target": [
+      3.0,
+      12.0,
+      -20.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "lights": [
+     {
+      "color": "#FFA98F",
+      "intensity": 3.0,
+      "from": [
+       0.3,
+       0.08,
+       -1.0
+      ]
+     },
+     {
+      "color": "#8C9BE8",
+      "intensity": 1.2,
+      "from": [
+       -0.3,
+       0.6,
+       1.0
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#C9A0B8",
+     "ground": "#3A3050",
+     "intensity": 0.4
+    }
+   },
+   "landmarks": [
+    {
+     "id": "kaminarimon",
+     "name": "Kaminarimon and Nakamise",
+     "kind": "Temple gate",
+     "about": "The Thunder Gate with its giant red lantern opens onto Nakamise, a street of snack and souvenir stalls leading to Senso-ji.",
+     "pin": [
+      7,
+      13,
+      -15
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "localName": "雷門",
+     "viewDistance": 34
+    },
+    {
+     "id": "pagoda",
+     "name": "Senso-ji Pagoda",
+     "kind": "Temple",
+     "about": "Senso-ji is Tokyo's oldest temple. Its five-story pagoda stands beside the main hall.",
+     "pin": [
+      31,
+      28,
+      -22
+     ],
+     "hours": 0.75,
+     "price": 0,
+     "priceNote": "Free",
+     "localName": "浅草寺 五重塔"
+    },
+    {
+     "id": "tokyo-tower",
+     "name": "Tokyo Tower",
+     "kind": "Observation deck",
+     "about": "The Main Deck at 150 m, with glass floor panels. On clear days you can see Fuji.",
+     "pin": [
+      -12,
+      42,
+      -34
+     ],
+     "hours": 1.0,
+     "price": 1500,
+     "priceNote": "Main Deck adult ticket, ¥1,500",
+     "localName": "東京タワー",
+     "source": "https://www.gotokyo.org/en/spot/4/"
+    },
+    {
+     "id": "meiji-jingu",
+     "name": "Meiji Jingu",
+     "kind": "Shrine",
+     "about": "A forested Shinto shrine in Shibuya, entered through giant torii gates. The torii here stands in for them.",
+     "pin": [
+      -21,
+      13,
+      12
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "localName": "明治神宮",
+     "viewDistance": 40
+    },
+    {
+     "id": "skytree",
+     "name": "Tokyo Skytree",
+     "kind": "Observation deck",
+     "about": "Tembo Deck at 350 m, the tallest view in the city.",
+     "pin": [
+      78,
+      79,
+      -210
+     ],
+     "hours": 1.5,
+     "price": 1800,
+     "priceNote": "Tembo Deck adult ticket booked online, from ¥1,800",
+     "localName": "東京スカイツリー",
+     "viewDistance": 150,
+     "source": "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-ryogoku_skytree-tokyo/article-a0000165/"
+    },
+    {
+     "id": "fuji",
+     "name": "Mount Fuji day trip",
+     "kind": "Day trip",
+     "about": "Highway bus from Shinjuku to Lake Kawaguchiko, about 1 hour 45 minutes each way. Winter has the clearest views.",
+     "pin": [
+      25,
+      420,
+      -1500
+     ],
+     "hours": 8.0,
+     "price": 4400,
+     "priceNote": "Round-trip highway bus, ¥2,200 each way",
+     "localName": "富士山",
+     "viewDistance": 900,
+     "source": "https://www.gltjp.com/en/article/item/21018/"
+    },
+    {
+     "id": "yakatabune",
+     "name": "Yakatabune dinner cruise",
+     "localName": "屋形船",
+     "kind": "Boat ride",
+     "about": "A low wooden boat hung with red lanterns. You eat a long Japanese dinner on tatami while it floats past the lit-up bay.",
+     "pin": [
+      -6,
+      5,
+      14
+     ],
+     "hours": 2.5,
+     "price": 13200,
+     "priceNote": "Dinner, cruise and drinks, ¥13,200",
+     "viewDistance": 34,
+     "source": "https://reservation.harumiya.co.jp/products/47719bd4-e354-556e-b384-4d8d6c56dea5?lng=en-US"
+    },
+    {
+     "id": "omoide-yokocho",
+     "name": "Omoide Yokocho",
+     "localName": "思い出横丁",
+     "kind": "Food alley",
+     "about": "Tiny yakitori bars packed under neon by the tracks in Shinjuku. Pay for what you eat.",
+     "pin": [
+      1,
+      16,
+      -45
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free to walk, food is extra",
+     "viewDistance": 48
+    },
+    {
+     "id": "sumida-sakura",
+     "name": "Sumida River cherry trees",
+     "localName": "隅田公園",
+     "kind": "Park",
+     "about": "A riverside walk lined with cherry trees, pink in early April, with the Skytree across the water.",
+     "pin": [
+      2,
+      7,
+      -17
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free, open park",
+     "viewDistance": 36
+    }
+   ],
+   "airport": "HND",
+   "stay": {
+    "nightlyUSD": 110,
+    "what": "3-star hotel, average night (KAYAK lists £86)",
+    "source": "https://www.kayak.co.uk/Tokyo-Hotels_3-stars.Hts.21033.hotel.ksp",
+    "search": "Tokyo,Japan"
+   }
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "country": "Spain",
+   "lat": 40.42,
+   "lon": -3.7,
+   "timeZone": "Europe/Madrid",
+   "currency": "EUR",
+   "usdPerUnit": 1.1,
+   "hour": "Afternoon",
+   "glass": "light",
+   "poster": "madrid.webp",
+   "scene": {
+    "model": "madrid.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#C4E2F5"
+     ],
+     [
+      0.18,
+      "#6FAEE6"
+     ],
+     [
+      0.6,
+      "#2D78CC"
+     ],
+     [
+      1.0,
+      "#2D78CC"
+     ]
+    ],
+    "fog": {
+     "color": "#CFE2F2",
+     "density": 0.0011
+    },
+    "lights": [
+     {
+      "color": "#FFEBCF",
+      "intensity": 3.4,
+      "from": [
+       -0.55,
+       0.5,
+       1.0
+      ]
+     },
+     {
+      "color": "#9CC4F0",
+      "intensity": 0.5,
+      "from": [
+       0.4,
+       0.6,
+       -0.8
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#BFDDF5",
+     "ground": "#B9A47C",
+     "intensity": 0.35
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.2,
+     "radius": 0.4,
+     "threshold": 1.05
+    },
+    "camera": {
+     "position": [
+      -3.0,
+      3.0,
+      78.0
+     ],
+     "target": [
+      2.0,
+      16.0,
+      -40.0
+     ],
+     "hfov": 69.4
+    },
+    "night": false
+   },
+   "landmarks": [
+    {
+     "id": "royal-palace",
+     "name": "Royal Palace",
+     "kind": "Palace",
+     "about": "The official residence of the Spanish royal family, with more than 3,000 rooms. Free entry for EU and Latin American citizens on some weekday afternoons.",
+     "pin": [
+      -20,
+      46,
+      -70
+     ],
+     "hours": 2.0,
+     "price": 18,
+     "priceNote": "General admission, €18",
+     "localName": "Palacio Real",
+     "source": "https://lamaletainquieta.com/palacio-real-madrid/"
+    },
+    {
+     "id": "almudena",
+     "name": "Almudena Cathedral",
+     "kind": "Cathedral",
+     "about": "Neoclassical outside, with a bright modern painted ceiling inside. Right across the plaza from the palace.",
+     "pin": [
+      22,
+      65,
+      -87
+     ],
+     "hours": 0.75,
+     "price": 0,
+     "priceNote": "Free, donation suggested",
+     "localName": "Catedral de la Almudena"
+    },
+    {
+     "id": "campo-del-moro",
+     "name": "Campo del Moro",
+     "kind": "Gardens",
+     "about": "Wooded gardens on the slope below the palace, with peacocks and a view up to the west facade.",
+     "pin": [
+      -20,
+      27,
+      -45
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free",
+     "localName": "Campo del Moro"
+    },
+    {
+     "id": "metropolis",
+     "name": "Metrópolis Building",
+     "kind": "Landmark",
+     "about": "The 1911 domed building where Gran Vía starts, topped by a winged Victory. Best seen from Calle de Alcalá.",
+     "pin": [
+      66,
+      55,
+      -58
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free to see from the street",
+     "localName": "Edificio Metrópolis"
+    },
+    {
+     "id": "madrid-rio",
+     "name": "Madrid Río",
+     "kind": "Park",
+     "about": "The riverside park along the Manzanares, good for walking or renting a bike.",
+     "pin": [
+      -6,
+      7,
+      -6
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "localName": "Madrid Río",
+     "viewDistance": 40
+    },
+    {
+     "id": "templo-de-debod",
+     "name": "Templo de Debod",
+     "kind": "Egyptian temple",
+     "about": "A 2,200 year old temple that Egypt gave to Spain, rebuilt stone by stone on the hill west of the palace. People come for the sunset.",
+     "pin": [
+      -78,
+      38,
+      -68
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free entry",
+     "viewDistance": 44
+    },
+    {
+     "id": "puente-de-segovia",
+     "name": "Puente de Segovia",
+     "kind": "Bridge",
+     "about": "Madrid's oldest bridge over the Manzanares, granite arches from the 1500s at the edge of Madrid Río.",
+     "pin": [
+      -82,
+      9,
+      21
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free to walk",
+     "viewDistance": 40
+    },
+    {
+     "id": "cuatro-torres",
+     "name": "Cuatro Torres",
+     "kind": "Skyline",
+     "about": "The four tallest towers in Spain, out on the Castellana in the north of the city. Best seen from Plaza de Castilla.",
+     "pin": [
+      135,
+      100,
+      -333
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free to see from the street",
+     "viewDistance": 160
+    }
+   ],
+   "airport": "MAD",
+   "stay": {
+    "nightlyUSD": 139,
+    "what": "3-star hotel, average night",
+    "source": "https://www.kayak.com/Madrid-Hotels_3-stars.Hts.32213.hotel.ksp",
+    "search": "Madrid,Spain"
+   }
+  },
+  {
+   "id": "guatemala",
+   "name": "Lake Atitlán",
+   "localName": "Lago de Atitlán",
+   "country": "Guatemala",
+   "lat": 14.69,
+   "lon": -91.27,
+   "timeZone": "America/Guatemala",
+   "currency": "GTQ",
+   "usdPerUnit": 0.12903,
+   "hour": "Dusk",
+   "glass": "dark",
+   "poster": "guatemala.webp",
+   "airport": "GUA",
+   "stay": {
+    "nightlyUSD": 80,
+    "what": "Hotel in San Pedro La Laguna, average night (KAYAK lists £64)",
+    "source": "https://www.kayak.co.uk/San-Pedro-La-Laguna-Hotels.84906.hotel.ksp",
+    "search": "San-Pedro-La-Laguna,Guatemala"
+   },
+   "scene": {
+    "model": "guatemala.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#FBE3A0"
+     ],
+     [
+      0.08,
+      "#F7C08F"
+     ],
+     [
+      0.2,
+      "#EE9AA6"
+     ],
+     [
+      0.36,
+      "#B67FB4"
+     ],
+     [
+      0.55,
+      "#6A5A9E"
+     ],
+     [
+      0.8,
+      "#3B3A78"
+     ],
+     [
+      1.0,
+      "#3B3A78"
+     ]
+    ],
+    "fog": {
+     "color": "#D9A7B8",
+     "density": 0.0005
+    },
+    "lights": [
+     {
+      "color": "#FFB48A",
+      "intensity": 2.6,
+      "from": [
+       -0.1,
+       0.22,
+       -1.0
+      ]
+     },
+     {
+      "color": "#C9B0E8",
+      "intensity": 1.4,
+      "from": [
+       0.3,
+       0.65,
+       0.7
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#EFB3C6",
+     "ground": "#4A3F7A",
+     "intensity": 0.7
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.4,
+     "radius": 0.45,
+     "threshold": 0.95
+    },
+    "camera": {
+     "position": [
+      -30.0,
+      22.0,
+      300.0
+     ],
+     "target": [
+      -127.0,
+      106.0,
+      -494.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "mirror": 1600
+   },
+   "landmarks": [
+    {
+     "id": "lancha",
+     "name": "Lancha across the lake",
+     "kind": "Boat ride",
+     "about": "Public speedboats link the lake towns all day. They are the fastest way around, and the ride from Panajachel to San Pedro crosses the whole lake.",
+     "pin": [
+      22,
+      5,
+      -10
+     ],
+     "hours": 1.0,
+     "price": 25,
+     "priceNote": "Public boat, Q25 each way",
+     "viewDistance": 30,
+     "source": "https://livinginguatemala.com/transport/panajachel-to-san-pedro/"
+    },
+    {
+     "id": "san-pedro-town",
+     "name": "San Pedro La Laguna",
+     "kind": "Town",
+     "about": "The backpacker town under the volcano: Spanish schools, coffee co-ops, cafés on the water and the white church on the hill.",
+     "pin": [
+      70,
+      19,
+      -128
+     ],
+     "hours": 2.0,
+     "price": 0,
+     "priceNote": "Free to walk around",
+     "viewDistance": 55,
+     "source": "https://livinginguatemala.com/guides/things-to-do-san-pedro-la-laguna/"
+    },
+    {
+     "id": "san-juan",
+     "name": "San Juan La Laguna",
+     "kind": "Painted town",
+     "about": "Next door to San Pedro. Streets covered in murals, and women's weaving co-ops that show how they dye thread with plants.",
+     "pin": [
+      165,
+      8,
+      -112
+     ],
+     "hours": 2.0,
+     "price": 0,
+     "priceNote": "Free to walk, co-op demos often tip-based",
+     "viewDistance": 50
+    },
+    {
+     "id": "cerro-tzankujil",
+     "name": "Cerro Tzankujil",
+     "kind": "Nature reserve",
+     "about": "A rocky point in San Marcos with trails, swimming spots and a wooden platform you can jump off into the lake.",
+     "pin": [
+      -30,
+      11,
+      -141
+     ],
+     "hours": 2.5,
+     "price": 20,
+     "priceNote": "Entrance, Q20",
+     "viewDistance": 45,
+     "source": "https://travelcostcalculator.org/blog/lake-atitlan-beach-dock-sunbed-cost-guide-prices-budgets"
+    },
+    {
+     "id": "indian-nose",
+     "name": "Indian Nose sunrise",
+     "localName": "Rostro Maya",
+     "kind": "Hike",
+     "about": "A short, steep hike that starts before 4 am and ends on the ridge shaped like a face, above all three volcanoes at sunrise.",
+     "pin": [
+      245,
+      100,
+      -250
+     ],
+     "hours": 4.0,
+     "price": 150,
+     "priceNote": "Guided tour with transport, about Q100 to Q150",
+     "viewDistance": 150,
+     "source": "https://www.indietraveller.co/lake-atitlan-travel-guide/"
+    },
+    {
+     "id": "san-pedro-volcano",
+     "name": "San Pedro Volcano",
+     "localName": "Volcán San Pedro",
+     "kind": "Hike",
+     "about": "The cone right behind San Pedro, about 5 to 6 hours to climb through coffee farms and cloud forest. Go with a guide.",
+     "pin": [
+      120,
+      274,
+      -400
+     ],
+     "hours": 7.0,
+     "price": 100,
+     "priceNote": "Park entrance, Q100, paid at the ranger station",
+     "viewDistance": 330,
+     "source": "https://www.indietraveller.co/lake-atitlan-travel-guide/"
+    },
+    {
+     "id": "santiago-atitlan",
+     "name": "Santiago Atitlán",
+     "kind": "Town",
+     "about": "The biggest town on the lake, between Tolimán and Atitlán volcanoes, with a whitewashed colonial church and a big market.",
+     "pin": [
+      -40,
+      30,
+      -610
+     ],
+     "hours": 3.0,
+     "price": 0,
+     "priceNote": "Free to visit, the boat there is extra",
+     "viewDistance": 170
+    },
+    {
+     "id": "acatenango",
+     "name": "Acatenango overnight",
+     "localName": "Volcán de Acatenango",
+     "kind": "Overnight hike",
+     "about": "Two days from Antigua. You camp near the top of Acatenango and watch Fuego, right next to it, erupt through the night.",
+     "pin": [
+      -1520,
+      440,
+      -2100
+     ],
+     "hours": 16.0,
+     "price": 600,
+     "priceNote": "Tour about Q400 to Q500, plus about Q100 park fee",
+     "viewDistance": 1100,
+     "source": "https://foodtravelexplore.com/central-america/guatemala/acatenango-volcano-hike-guide/"
+    },
+    {
+     "id": "antigua",
+     "name": "Antigua Guatemala",
+     "kind": "Day trip",
+     "about": "The old colonial capital on the far side of these volcanoes: cobblestone streets and the yellow Santa Catalina arch. Most hikes up Acatenango start here.",
+     "pin": [
+      -1330,
+      70,
+      -2300
+     ],
+     "hours": 8.0,
+     "price": 0,
+     "priceNote": "Free to walk, the shuttle is extra",
+     "viewDistance": 1100
+    }
+   ]
+  }
+ ],
+ "flightsCheckedOn": "2026-11-30",
+ "live": {
+  "endpoint": "",
+  "note": "Optional. URL of the Waypoint price proxy (see worker.js). Leave empty to use the fares and hotel rates saved in this file."
+ },
+ "flights": [
+  {
+   "between": [
+    "new-york",
+    "tokyo"
+   ],
+   "fareUSD": 399,
+   "time": "14h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/jfk/nrt/new-york-to-tokyo",
+   "note": "Lowest one-way fare Expedia showed JFK to Narita in the past 7 days"
+  },
+  {
+   "between": [
+    "new-york",
+    "madrid"
+   ],
+   "fareUSD": 279,
+   "time": "7h 11m",
+   "stops": "Nonstop",
+   "source": "https://expedia.com/lp/flights/jfk/mad/new-york-to-madrid",
+   "note": "Lowest one-way fare Expedia showed in the past 7 days; nonstop time from KAYAK"
+  },
+  {
+   "between": [
+    "new-york",
+    "guatemala"
+   ],
+   "fareUSD": 110,
+   "time": "4h 54m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/New-York-John-F-Kennedy-Intl-JFK/Ciudad-de-Guatemala-La-Aurora-GUA",
+   "note": "Cheapest JFK to Guatemala City fare on KAYAK; the lake is about 3 hours from the airport"
+  },
+  {
+   "between": [
+    "tokyo",
+    "madrid"
+   ],
+   "fareUSD": 412,
+   "time": "14h 00m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/Madrid-Barajas-MAD/Tokyo-TYO",
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Madrid to Tokyo)"
+  },
+  {
+   "between": [
+    "madrid",
+    "guatemala"
+   ],
+   "fareUSD": 358,
+   "time": "11h 15m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/Madrid-Barajas-MAD/Guatemala-City-La-Aurora-GUA",
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours"
+  },
+  {
+   "between": [
+    "tokyo",
+    "guatemala"
+   ],
+   "fareUSD": 754,
+   "time": "about 18h",
+   "stops": "1 stop or more",
+   "source": "https://www.kayak.com/flight-routes/Guatemala-City-La-Aurora-GUA/Tokyo-TYO",
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Guatemala City to Tokyo). No nonstop; time is an estimate"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waypoint</title>
+<meta name="description" content="Pick a place on a low poly globe, fly in, click landmarks to plan your days, and see flights, hotel nights and tickets add up against your budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="intro" data-glass="light" data-view="intro">
+
+<!-- the one 3D canvas (viewer.js puts it here) -->
+<div id="stage" aria-hidden="false"></div>
+
+<!-- globe screen title: sits behind the 3D canvas so the planet covers the bottom of the letters -->
+<div id="gTitle" aria-hidden="true"><p class="gKick" id="gKick"></p><p class="gName" id="gName"></p></div>
+
+<!-- scroll intro: you look out of a plane window; scrolling pulls the window past you -->
+<section id="intro" aria-label="Introduction">
+  <div class="introStage">
+    <div class="layer cabin" aria-hidden="true"><div class="porthole"><div class="shade"></div></div></div>
+    <div class="layer postcards" aria-hidden="true">
+      <figure class="pc pc1"><img src="new-york.webp" alt=""><figcaption>New York, night</figcaption></figure>
+      <figure class="pc pc2"><img src="tokyo.webp" alt=""><figcaption>Tokyo, dusk</figcaption></figure>
+      <figure class="pc pc3"><img src="madrid.webp" alt=""><figcaption>Madrid, afternoon</figcaption></figure>
+      <figure class="pc pc4"><img src="guatemala.webp" alt=""><figcaption>Lake Atitlán, dusk</figcaption></figure>
+    </div>
+    <div class="layer pitch">
+      <p class="lede">See a place, plan your days in it, and track what it costs.</p>
+      <p class="sub">Four places modeled by hand in Blender, with real ticket prices, fares and hotel rates. Scroll to lift the shade.</p>
+      <button class="btn solid" id="start" type="button">Start planning</button>
+    </div>
+    <h1 class="layer wordmark">Waypoint</h1>
+    <p class="layer cue" aria-hidden="true">Scroll</p>
+  </div>
+</section>
+
+<!-- app chrome, hidden during the intro -->
+<header id="bar" class="glass chrome">
+  <button class="brand" id="brand" type="button" aria-label="Back to the globe">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5.1 7 12.1 7 12.1s7-7 7-12.1c0-3.9-3.1-6.9-7-6.9Z" fill="currentColor"/><circle cx="12" cy="9.4" r="2.6" fill="var(--glass-bg-solid)"/></svg>
+    <span>Waypoint</span>
+  </button>
+  <nav class="pills" id="pills" aria-label="Places"></nav>
+</header>
+
+<div id="pins" aria-label="Map labels"></div>
+
+<aside id="card" class="glass chrome" role="dialog" aria-labelledby="card-name" hidden></aside>
+
+<div id="controls" class="chrome" role="group" aria-label="View controls">
+  <button class="round glass" id="zin" type="button" aria-label="Zoom in">+</button>
+  <button class="round glass" id="reset" type="button" aria-label="Reset view">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 9 9l3-1.6L15 9Z" fill="currentColor"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <button class="round glass" id="zout" type="button" aria-label="Zoom out">&minus;</button>
+</div>
+
+<div id="where" class="glass chrome"></div>
+
+<!-- globe screen controls, laid out to line up with the title behind the planet -->
+<div id="gOver" class="chrome">
+  <p class="gKick" aria-hidden="true">&nbsp;</p><p class="gName ghost" id="gGhost" aria-hidden="true"></p>
+  <div class="gNav">
+    <button class="round glass" id="gPrev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="btn solid go" id="gGo" type="button"><span id="gGoLabel">Fly in</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="round glass" id="gNext" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+</div>
+
+<!-- flight strip, like the moving map on a seatback screen -->
+<div id="strip" class="glass chrome" aria-live="polite">
+  <div class="sEnd"><b id="sFrom"></b><small id="sFromSub"></small></div>
+  <div class="sLine"><i id="sProg"></i><svg id="sPlane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6a1.5 1.5 0 0 0-3 0v4.9l-8 5v2l8-2.5v5.4l-2 1.5V21l3.5-1 3.5 1v-1.6l-2-1.5V13z" fill="currentColor" transform="rotate(90 12 12)"/></svg><p id="sMeta"></p></div>
+  <div class="sEnd to"><b id="sTo"></b><small id="sToSub"></small></div>
+</div>
+
+<aside id="trip" class="glass chrome" aria-label="Your trip">
+  <button class="tripHandle" id="tripHandle" type="button" aria-expanded="false" aria-controls="trip">
+    <span>Your trip</span><b id="handleSum"></b>
+  </button>
+  <div class="tripBody">
+    <div class="tripHead">
+      <h2>Your trip</h2>
+      <p id="tripMeta" class="muted"></p>
+    </div>
+    <section class="budget" aria-label="Budget">
+      <div class="spent"><span id="spent" class="big">$0</span><label class="of" for="budgetInput">of $<input id="budgetInput" type="number" min="0" step="50" inputmode="numeric"></label></div>
+      <div class="meter" role="meter" id="meter" aria-label="Budget used" aria-valuemin="0"><i id="meterFill"></i><i id="meterStay"></i><i id="meterDo"></i></div>
+      <p id="split" class="split"></p>
+      <p id="budgetNote" class="note"></p>
+      <div class="row">
+        <span>Travelers</span>
+        <div class="stepper">
+          <button type="button" id="travLess" aria-label="Fewer travelers">&minus;</button>
+          <output id="travelers">1</output>
+          <button type="button" id="travMore" aria-label="More travelers">+</button>
+        </div>
+      </div>
+    </section>
+    <section class="setup" aria-label="Trip details">
+      <label class="row"><span>Leaving from</span><select id="home"></select></label>
+      <label class="row"><span>First day</span><input id="startDate" type="date"></label>
+      <label class="row"><span>Fly home at the end</span><input id="roundTrip" type="checkbox" class="switch"></label>
+    </section>
+    <section class="plan" id="plan" aria-label="Day plan"></section>
+    <form class="expense" id="expense" autocomplete="off">
+      <p class="label">Add an expense</p>
+      <div class="expRow">
+        <input id="expName" type="text" placeholder="Dinner, metro card, tour" aria-label="Expense name" required>
+        <input id="expAmt" type="number" min="0" step="1" placeholder="$" aria-label="Amount in US dollars" required>
+        <button class="btn solid" type="submit">Add</button>
+      </div>
+      <p class="muted small" id="expCity"></p>
+    </form>
+    <p class="muted small fine" id="fine"></p>
+  </div>
+</aside>
+
+<div id="veil" aria-live="polite"><p id="veilText"></p></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
