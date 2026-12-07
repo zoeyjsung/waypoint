@@ -1817,6 +1817,242 @@
      "source": "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/"
     }
    ]
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "localName": "上海",
+   "country": "China",
+   "lat": 31.23,
+   "lon": 121.47,
+   "timeZone": "Asia/Shanghai",
+   "currency": "CNY",
+   "usdPerUnit": 0.1503,
+   "hour": "Sunset",
+   "glass": "light",
+   "poster": "shanghai.webp",
+   "airport": "PVG",
+   "stay": {
+    "nightlyUSD": 65,
+    "what": "3-star hotel, average night on KAYAK",
+    "source": "https://www.kayak.com/Shanghai-Hotels_3-stars.Hts.25894.hotel.ksp",
+    "search": "Shanghai,China"
+   },
+   "scene": {
+    "model": "shanghai.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#F7CFA2"
+     ],
+     [
+      0.08,
+      "#F2B07E"
+     ],
+     [
+      0.25,
+      "#EC9A66"
+     ],
+     [
+      0.55,
+      "#E3844F"
+     ],
+     [
+      1.0,
+      "#D9733F"
+     ]
+    ],
+    "fog": {
+     "color": "#EDB38A",
+     "density": 0.00032
+    },
+    "lights": [
+     {
+      "color": "#FFC08A",
+      "intensity": 3.0,
+      "from": [
+       -0.7,
+       0.4,
+       0.6
+      ]
+     },
+     {
+      "color": "#9AA8D8",
+      "intensity": 0.7,
+      "from": [
+       0.4,
+       0.7,
+       -0.6
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#F6C9A0",
+     "ground": "#6A5A7A",
+     "intensity": 0.6
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.25,
+     "radius": 0.45,
+     "threshold": 0.95
+    },
+    "camera": {
+     "position": [
+      -290.0,
+      30.0,
+      300.0
+     ],
+     "target": [
+      160.0,
+      110.0,
+      -700.0
+     ],
+     "hfov": 69.4
+    },
+    "night": false,
+    "mirror": 4000,
+    "orbit": {
+     "zoomOut": 1.9,
+     "up": 0.7
+    }
+   },
+   "landmarks": [
+    {
+     "id": "bund",
+     "name": "The Bund",
+     "localName": "外滩",
+     "kind": "Waterfront",
+     "about": "The riverside walk lined with 1920s banks and hotels, facing the Pudong skyline across the Huangpu. Best at sunset and when the lights come on.",
+     "pin": [
+      -210,
+      32,
+      -400
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 160
+    },
+    {
+     "id": "oriental-pearl",
+     "name": "Oriental Pearl Tower",
+     "localName": "东方明珠",
+     "kind": "Observation deck",
+     "about": "The pink-sphered TV tower at the tip of Lujiazui. The ticket covers the glass-floor deck in the upper sphere and the city history museum at the base.",
+     "pin": [
+      290,
+      360,
+      -560
+     ],
+     "lookY": 220,
+     "hours": 2.0,
+     "price": 199,
+     "priceNote": "¥199 sightseeing package. 9:00 to 21:00",
+     "viewDistance": 520,
+     "source": "https://www.travelchinaguide.com/attraction/shanghai/oriental_pearl.htm"
+    },
+    {
+     "id": "shanghai-tower",
+     "name": "Shanghai Tower",
+     "localName": "上海中心大厦",
+     "kind": "Observation deck",
+     "about": "China's tallest building at 632 m, twisting as it rises. The deck on the 118th floor looks down on everything else in this view.",
+     "pin": [
+      600,
+      560,
+      -900
+     ],
+     "lookY": 330,
+     "hours": 1.5,
+     "price": 180,
+     "priceNote": "¥180 adults for the 118th floor deck",
+     "viewDistance": 900,
+     "source": "https://us.trip.com/guide/attraction/shanghai-tower-tickets.html"
+    },
+    {
+     "id": "skywalk",
+     "name": "Lujiazui Skywalk",
+     "localName": "陆家嘴环形天桥",
+     "kind": "Walk",
+     "about": "A round pedestrian bridge over the Lujiazui traffic circle, right under the Pearl Tower and the three supertalls.",
+     "pin": [
+      410,
+      14,
+      -680
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 110
+    },
+    {
+     "id": "huangpu-cruise",
+     "name": "Huangpu River Cruise",
+     "localName": "浦江游览",
+     "kind": "Boat ride",
+     "about": "Boats from Shiliupu pier run up the river between the Bund and Pudong. The night cruise is the one to take, when both banks light up.",
+     "pin": [
+      40,
+      14,
+      -260
+     ],
+     "hours": 1.0,
+     "price": 120,
+     "priceNote": "Night cruise ¥120 in winter, ¥150 from late Feb",
+     "viewDistance": 120,
+     "source": "https://english.shanghai.gov.cn/en-Transportation/20250910/65267b72530645bdacc119d56380d363.html"
+    },
+    {
+     "id": "yu-garden",
+     "name": "Yu Garden",
+     "localName": "豫园",
+     "kind": "Garden",
+     "about": "A Ming dynasty garden in the old city, with rockeries, ponds and dragon walls. The Huxinting teahouse sits in the pond outside, reached by the zigzag bridge.",
+     "pin": [
+      -254,
+      24,
+      134
+     ],
+     "hours": 2.0,
+     "price": 30,
+     "priceNote": "¥30 Dec to Mar, ¥40 in spring and autumn. Closed Mondays, last entry 16:00",
+     "viewDistance": 120,
+     "source": "https://www.trvlogue.com/en/yu-garden-shanghai-tickets"
+    },
+    {
+     "id": "nanjing-road",
+     "name": "Nanjing Road",
+     "localName": "南京路",
+     "kind": "Shopping street",
+     "about": "Shanghai's main shopping street, running west from the Bund. The east end is pedestrian only and full of neon signs at night.",
+     "pin": [
+      -450,
+      30,
+      -640
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free to walk",
+     "viewDistance": 120
+    },
+    {
+     "id": "waibaidu",
+     "name": "Waibaidu Bridge",
+     "localName": "外白渡桥",
+     "kind": "Bridge",
+     "about": "The steel truss bridge from 1907 where Suzhou Creek meets the Huangpu, at the north end of the Bund.",
+     "pin": [
+      -216,
+      14,
+      -1185
+     ],
+     "hours": 0.25,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 90
+    }
+   ]
   }
  ],
  "flightsCheckedOn": "2026-11-30",
@@ -2159,6 +2395,102 @@
    "stops": "2 stops",
    "source": "https://www.expedia.com/lp/flights/kef/hnl/reykjavik-to-honolulu",
    "note": "Lowest one-way fare Expedia showed Keflavík to Honolulu",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "new-york",
+    "shanghai"
+   ],
+   "fareUSD": 496,
+   "time": "17h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/JFK/PVG",
+   "note": "Lowest one-way fare Expedia showed JFK to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "tokyo",
+    "shanghai"
+   ],
+   "fareUSD": 138,
+   "time": "3h",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/cn/lp/flights/hnd/pvg/tokyo-to-shanghai",
+   "note": "Lowest one-way fare Expedia showed Haneda to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "shanghai"
+   ],
+   "fareUSD": 82,
+   "time": "2h",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/es/lp/vuelos/icn/pvg/seul-a-shanghai",
+   "note": "Lowest one-way fare Expedia showed ICN to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "shanghai"
+   ],
+   "fareUSD": 370,
+   "time": "16h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/cdg/pvg/paris-to-shanghai",
+   "note": "Lowest one-way fare Expedia showed CDG to Pudong in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "madrid",
+    "shanghai"
+   ],
+   "fareUSD": 347,
+   "time": "17h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/es/lp/vuelos/mad/pvg/aeropuerto-de-madrid-adolfo-suarez-madrid-barajas-a-shanghai",
+   "note": "Lowest one-way fare Expedia showed MAD to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "guatemala",
+    "shanghai"
+   ],
+   "fareUSD": 643,
+   "time": "28h",
+   "stops": "2 stops",
+   "source": "https://www.expedia.com/es/lp/vuelos/gua/pvg/ciudad-de-guatemala-a-shanghai",
+   "note": "Lowest one-way fare Expedia showed GUA to Pudong in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "reykjavik",
+    "shanghai"
+   ],
+   "fareUSD": 545,
+   "time": "20h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/kef/pvg/reykjavik-to-shanghai",
+   "note": "Lowest one-way fare Expedia showed Keflavík to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "honolulu",
+    "shanghai"
+   ],
+   "fareUSD": 384,
+   "time": "14h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/cn/lp/flights/hnl/pvg/honolulu-to-shanghai",
+   "note": "Lowest one-way fare Expedia showed Honolulu to Pudong",
    "checkedOn": "2026-12-07"
   }
  ],
