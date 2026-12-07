@@ -247,7 +247,7 @@ export async function createViewer(stage, data, hooks = {}) {
           glow.userData.base = glow.color.clone(); glow.userData.phase = aurora.length * 1.7;
           aurora.push(glow); o.material = glow; continue;
         }
-        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan|faxafloi/i.test(n)) {
+        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan|faxafloi|waikiki water/i.test(n)) {
           water = o; m.roughness = Math.max(m.roughness, 0.42); m.metalness = 0;
           if ("specularIntensity" in m) m.specularIntensity = 0.12;
         }

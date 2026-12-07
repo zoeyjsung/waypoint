@@ -135,9 +135,22 @@ body[data-view="globe"] #where { display: none; }
 #strip.same #sMeta { bottom: 12px; }
 
 /* ---------- places bar ---------- */
-#bar { position: fixed; top: 16px; left: max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 32px); }
+#bar { position: fixed; z-index: 8; top: 16px; left: max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 32px); }
 .brand { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 6px 12px 6px 8px; font: 600 19px/1 var(--display); letter-spacing: -.02em; min-height: 40px; }
-.pills { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.pills { display: flex; gap: 2px; }
+.picker { position: relative; }
+.pickBtn { display: flex; align-items: center; gap: 6px; }
+.pickBtn svg { transition: transform .25s; }
+.pickBtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pickMenu { position: absolute; left: -6px; top: calc(100% + 12px); z-index: 30; min-width: 250px; max-height: min(70vh, 520px); overflow: auto;
+  display: grid; gap: 2px; padding: 6px; border-radius: 22px; background: var(--glass-bg-solid); border: 1px solid var(--glass-line);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); }
+.pickItem { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 0; background: none; color: var(--glass-ink);
+  text-align: left; padding: 10px 14px; border-radius: 16px; min-height: 44px; }
+.pickItem:hover, .pickItem:focus-visible { background: var(--hair); outline: none; }
+.pickItem[aria-current="true"] { background: var(--pill-on); color: var(--pill-on-ink); }
+.pickName { font-weight: 600; }
+.pickSub { font-size: 13px; opacity: .7; }
 .pill { flex: none; border: 0; background: none; border-radius: 999px; padding: 9px 14px; white-space: nowrap; min-height: 40px; color: var(--glass-ink); transition: background .25s, color .25s; }
 .pill:hover { background: var(--hair); }
 .pill[aria-current="true"] { background: var(--pill-on); color: var(--pill-on-ink); }

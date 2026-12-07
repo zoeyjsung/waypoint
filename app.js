@@ -499,8 +499,18 @@ const GLOBE_DIST = 4.1;
 function renderChrome() {
   const here = view === "city" ? cur.id : "globe";
   document.body.dataset.view = view;
-  $("#pills").innerHTML = [`<button class="pill" type="button" data-go="globe" aria-current="${here === "globe"}">Globe</button>`]
-    .concat(cities.map((c) => `<button class="pill" type="button" data-go="${esc(c.id)}" aria-current="${here === c.id}">${esc(c.name)}</button>`)).join("");
+  // Globe, then one dropdown for every city (the row of tabs got too long)
+  $("#pills").innerHTML = `<button class="pill" type="button" data-go="globe" aria-current="${here === "globe"}">Globe</button>
+    <div class="picker">
+      <button class="pill pickBtn" id="pickBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pickMenu" aria-current="${here !== "globe"}">
+        <span>${here === "globe" ? "Cities" : esc(cur.name)}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="pickMenu" id="pickMenu" hidden>
+        ${cities.map((c) => `<button class="pickItem" type="button" data-go="${esc(c.id)}" aria-current="${here === c.id}">
+          <span class="pickName">${esc(c.name)}</span><span class="pickSub">${esc(c.country)} · <span data-tz="${esc(c.timeZone)}"></span></span></button>`).join("")}
+      </div>
+    </div>`;
   if (view === "city") {
     const next = cities[(cities.indexOf(cur) + 1) % cities.length];
     $("#where").innerHTML = `<span class="name">${esc(cur.name)}</span><span class="muted" id="clock"></span>
@@ -519,6 +529,26 @@ function tick() {
   el.textContent = `${t} there now`;
 }
 setInterval(tick, 20000);
+function setPicker(open) {
+  const btn = $("#pickBtn"), menu = $("#pickMenu"); if (!btn) return;
+  btn.setAttribute("aria-expanded", open); menu.hidden = !open;
+  if (open) {
+    for (const el of menu.querySelectorAll("[data-tz]"))
+      el.textContent = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: el.dataset.tz }).format(new Date());
+    (menu.querySelector('[aria-current="true"]') || menu.querySelector(".pickItem")).focus();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#pickBtn")) return setPicker($("#pickMenu").hidden);
+  if (!e.target.closest("#pickMenu")) setPicker(false);
+});
+document.addEventListener("keydown", (e) => {
+  const menu = $("#pickMenu"); if (!menu || menu.hidden) return;
+  const items = [...menu.querySelectorAll(".pickItem")], i = items.indexOf(document.activeElement);
+  if (e.key === "Escape") { e.stopPropagation(); setPicker(false); $("#pickBtn").focus(); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+}, true);
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-go]"); if (!b) return;
   const go = b.dataset.go;

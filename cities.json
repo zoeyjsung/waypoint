@@ -1574,6 +1574,249 @@
      "viewDistance": 700
     }
    ]
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "localName": "Honolulu",
+   "country": "United States",
+   "lat": 21.28,
+   "lon": -157.83,
+   "timeZone": "Pacific/Honolulu",
+   "currency": "USD",
+   "usdPerUnit": 1.0,
+   "hour": "Afternoon",
+   "glass": "light",
+   "poster": "honolulu.webp",
+   "airport": "HNL",
+   "stay": {
+    "nightlyUSD": 203,
+    "what": "3-star hotel, average night on KAYAK",
+    "source": "https://www.kayak.com/Honolulu-Hotels_3-stars.Hts.28070.hotel.ksp",
+    "search": "Honolulu,Hawaii,United-States"
+   },
+   "scene": {
+    "model": "honolulu.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#D8F0FA"
+     ],
+     [
+      0.12,
+      "#9AD3F2"
+     ],
+     [
+      0.4,
+      "#4FA6E6"
+     ],
+     [
+      0.8,
+      "#2A7ED6"
+     ],
+     [
+      1.0,
+      "#2A7ED6"
+     ]
+    ],
+    "fog": {
+     "color": "#CFE8F5",
+     "density": 0.00045
+    },
+    "lights": [
+     {
+      "color": "#FFF1D6",
+      "intensity": 3.4,
+      "from": [
+       0.5,
+       0.75,
+       0.4
+      ]
+     },
+     {
+      "color": "#A8D0F2",
+      "intensity": 0.6,
+      "from": [
+       -0.5,
+       0.6,
+       -0.6
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#BFE3F7",
+     "ground": "#C9B98E",
+     "intensity": 0.55
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.15,
+     "radius": 0.4,
+     "threshold": 1.05
+    },
+    "camera": {
+     "position": [
+      74.0,
+      45.0,
+      118.0
+     ],
+     "target": [
+      40.0,
+      30.0,
+      -640.0
+     ],
+     "hfov": 69.4
+    },
+    "night": false,
+    "mirror": 3000,
+    "orbit": {
+     "zoomOut": 1.8,
+     "up": 0.7
+    }
+   },
+   "landmarks": [
+    {
+     "id": "waikiki-beach",
+     "name": "Waikīkī Beach",
+     "kind": "Beach",
+     "about": "Two miles of sand in front of the hotels, with Diamond Head at the far end. The water stays shallow and calm on the inside of the reef.",
+     "pin": [
+      50,
+      7,
+      -150
+     ],
+     "hours": 3.0,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 80
+    },
+    {
+     "id": "surf-lesson",
+     "name": "Surf lesson at Canoes",
+     "kind": "Surf lesson",
+     "about": "Canoes is the gentle break right off the middle of Waikīkī, where most beginners learn. Group lessons last about two hours.",
+     "pin": [
+      100,
+      6,
+      -300
+     ],
+     "hours": 2.0,
+     "price": 112,
+     "priceNote": "Open group lesson, about $112 per person",
+     "viewDistance": 70,
+     "source": "https://www.orbitz.com/things-to-do/group-surf-lesson-in-waikiki.a44958569.activity-details"
+    },
+    {
+     "id": "duke",
+     "name": "Duke Kahanamoku Statue",
+     "kind": "Monument",
+     "about": "Bronze statue of Duke Kahanamoku, the Olympic swimmer who spread surfing around the world. People hang fresh leis on his arms.",
+     "pin": [
+      32,
+      9,
+      -320
+     ],
+     "hours": 0.25,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 30
+    },
+    {
+     "id": "royal-hawaiian",
+     "name": "Royal Hawaiian Hotel",
+     "kind": "Historic hotel",
+     "about": "The pink palace of the Pacific, open since 1927. Walk through the lobby and gardens to the beach bar.",
+     "pin": [
+      19,
+      34,
+      -230
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free to walk through",
+     "viewDistance": 70
+    },
+    {
+     "id": "diamond-head",
+     "name": "Diamond Head",
+     "localName": "Lēʻahi",
+     "kind": "Hike",
+     "about": "The volcanic crater at the end of Waikīkī. The trail climbs from the crater floor to the summit for the view over the whole coast.",
+     "pin": [
+      315,
+      184,
+      -770
+     ],
+     "lookY": 110,
+     "hours": 2.0,
+     "price": 5,
+     "priceNote": "$5 entry, $10 parking. Reservation required for visitors. 6:00 to 18:00",
+     "viewDistance": 420,
+     "source": "https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/"
+    },
+    {
+     "id": "kapiolani-park",
+     "name": "Kapiʻolani Park",
+     "kind": "Park",
+     "about": "Big lawn and banyan trees between Waikīkī and Diamond Head. Good for a picnic, and the zoo and aquarium are on its edges.",
+     "pin": [
+      -42,
+      9,
+      -530
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 90
+    },
+    {
+     "id": "ala-moana",
+     "name": "Ala Moana Beach Park",
+     "kind": "Beach park",
+     "about": "The locals' beach west of Waikīkī, with a calm lagoon and lawns under the palms. Magic Island, the point you are standing on, is its end.",
+     "pin": [
+      20,
+      9,
+      40
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 60
+    },
+    {
+     "id": "iolani",
+     "name": "ʻIolani Palace",
+     "kind": "Palace",
+     "about": "The only royal palace in the United States, home of the last Hawaiian monarchs. Tours go through the throne room and private quarters.",
+     "pin": [
+      -230,
+      30,
+      -60
+     ],
+     "hours": 1.5,
+     "price": 34,
+     "priceNote": "Guided tour $34 adults. Book online, no walk-ups",
+     "viewDistance": 90,
+     "source": "https://www.iolanipalace.org/visit/tours-admission/guided-tours/"
+    },
+    {
+     "id": "hanauma",
+     "name": "Hanauma Bay",
+     "kind": "Snorkeling",
+     "about": "A reef inside an old volcanic crater on the east side of Oʻahu, about 30 minutes past Diamond Head. Bring snorkel gear.",
+     "pin": [
+      260,
+      32,
+      -1380
+     ],
+     "hours": 3.0,
+     "price": 25,
+     "priceNote": "$25 for visitors, reservation needed. Closed Mon and Tue",
+     "viewDistance": 260,
+     "source": "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/"
+    }
+   ]
   }
  ],
  "flightsCheckedOn": "2026-11-30",
@@ -1832,6 +2075,90 @@
    "stops": "2 stops",
    "source": "https://www.expedia.com/lp/flights/6053902/1551/guatemala-city-to-husavik",
    "note": "Lowest one-way fare Expedia showed GUA to Keflavík",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "new-york",
+    "honolulu"
+   ],
+   "fareUSD": 234,
+   "time": "12h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/jfk/hnl/new-york-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed JFK to Honolulu in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "tokyo",
+    "honolulu"
+   ],
+   "fareUSD": 323,
+   "time": "7h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/hnd/hnl/tokyo-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed Haneda to Honolulu",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "honolulu"
+   ],
+   "fareUSD": 349,
+   "time": "8h 20m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/es/lp/vuelos/icn/hnl/seul-a-honolulu",
+   "note": "Lowest one-way fare Expedia showed ICN to Honolulu",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "honolulu"
+   ],
+   "fareUSD": 704,
+   "time": "20h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/cdg/hnl/paris-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed CDG to Honolulu in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "madrid",
+    "honolulu"
+   ],
+   "fareUSD": 656,
+   "time": "21h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/mad/hnl/madrid-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed MAD to Honolulu",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "guatemala",
+    "honolulu"
+   ],
+   "fareUSD": 319,
+   "time": "14h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/gua/hnl/guatemala-city-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed GUA to Honolulu",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "reykjavik",
+    "honolulu"
+   ],
+   "fareUSD": 441,
+   "time": "20h",
+   "stops": "2 stops",
+   "source": "https://www.expedia.com/lp/flights/kef/hnl/reykjavik-to-honolulu",
+   "note": "Lowest one-way fare Expedia showed Keflavík to Honolulu",
    "checkedOn": "2026-12-07"
   }
  ],
