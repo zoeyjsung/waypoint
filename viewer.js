@@ -234,14 +234,20 @@ export async function createViewer(stage, data, hooks = {}) {
       d.position.copy(v3(l.from).normalize().multiplyScalar(200)); scene.add(d);
     }
     if (sc.hemi) scene.add(new THREE.HemisphereLight(new THREE.Color(sc.hemi.sky), new THREE.Color(sc.hemi.ground), sc.hemi.intensity));
-    let water = null;
+    let water = null; const aurora = [];
     gltf.scene.traverse((o) => {
       if (!o.isMesh) return;
       for (const m of [].concat(o.material)) {
         const n = m.name || "";
         if (m.userData?.win) { try { patchWindows(m, JSON.parse(m.userData.win)); } catch (e) {} }
-        if (/fuji|cloud|moon|star|pink sun|plume|ridge|fuego|acatenango/i.test(n)) m.fog = false;
-        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan/i.test(n)) {
+        if (/fuji|cloud|moon|star|pink sun|plume|ridge|fuego|acatenango|aurora|esja/i.test(n)) m.fog = false;
+        if (/aurora/i.test(n)) {   // glowing curtains: unlit, and they add light instead of covering what is behind them
+          const glow = new THREE.MeshBasicMaterial({ color: m.emissive.clone().multiplyScalar(m.emissiveIntensity), transparent: true,
+            depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, name: n });
+          glow.userData.base = glow.color.clone(); glow.userData.phase = aurora.length * 1.7;
+          aurora.push(glow); o.material = glow; continue;
+        }
+        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan|faxafloi/i.test(n)) {
           water = o; m.roughness = Math.max(m.roughness, 0.42); m.metalness = 0;
           if ("specularIntensity" in m) m.specularIntensity = 0.12;
         }
@@ -266,7 +272,7 @@ export async function createViewer(stage, data, hooks = {}) {
       mixer = new THREE.AnimationMixer(gltf.scene);
       gltf.animations.forEach((clip) => { const a = mixer.clipAction(clip); a.setLoop(THREE.LoopPingPong); a.play(); });
     }
-    return { id: c.id, data: c, scene, mixer, mirror };
+    return { id: c.id, data: c, scene, mixer, mirror, aurora };
   }
   async function getCity(c, onProgress) {
     if (!cache.has(c.id)) cache.set(c.id, buildCity(c, onProgress));
@@ -471,6 +477,10 @@ export async function createViewer(stage, data, hooks = {}) {
     }
     if (mode === "city") {
       city.mixer?.update(dt);
+      if (city.aurora.length && !reduceMotion) {   // the aurora breathes, each band on its own beat
+        const t = clock.elapsedTime;
+        for (const m of city.aurora) m.color.copy(m.userData.base).multiplyScalar(0.7 + 0.3 * Math.sin(t * 0.6 + m.userData.phase) * Math.sin(t * 0.23 + m.userData.phase * 0.5));
+      }
       if (composer) composer.render(dt); else renderer.render(city.scene, camera);
     } else {
       // keep the sun just over the viewer's left shoulder so the side facing you is lit, with dusk on the right edge

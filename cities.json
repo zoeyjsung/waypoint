@@ -1308,6 +1308,272 @@
      "lookY": 160
     }
    ]
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavík",
+   "localName": "Reykjavík",
+   "country": "Iceland",
+   "lat": 64.15,
+   "lon": -21.94,
+   "timeZone": "Atlantic/Reykjavik",
+   "currency": "ISK",
+   "usdPerUnit": 0.00801,
+   "hour": "Aurora night",
+   "glass": "dark",
+   "poster": "reykjavik.webp",
+   "airport": "KEF",
+   "stay": {
+    "nightlyUSD": 157,
+    "what": "3-star hotel, average night (Skyscanner lists €143)",
+    "source": "https://www.skyscanner.ie/hotels/iceland/reykjavik-hotels/three-star/ci-27543786/sr-3",
+    "search": "Reykjavik,Iceland"
+   },
+   "scene": {
+    "model": "reykjavik.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#6C7FC8"
+     ],
+     [
+      0.08,
+      "#3B4C93"
+     ],
+     [
+      0.22,
+      "#23306A"
+     ],
+     [
+      0.45,
+      "#151D46"
+     ],
+     [
+      0.85,
+      "#0C1230"
+     ],
+     [
+      1.0,
+      "#0C1230"
+     ]
+    ],
+    "fog": {
+     "color": "#3A4A86",
+     "density": 0.00045
+    },
+    "lights": [
+     {
+      "color": "#C9D4FF",
+      "intensity": 2.0,
+      "from": [
+       0.6,
+       0.7,
+       0.5
+      ]
+     },
+     {
+      "color": "#7CFFC8",
+      "intensity": 0.6,
+      "from": [
+       -0.3,
+       0.3,
+       -1.0
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#7584D0",
+     "ground": "#D6D8F6",
+     "intensity": 1.0
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.5,
+     "radius": 0.6,
+     "threshold": 0.85
+    },
+    "camera": {
+     "position": [
+      230.0,
+      82.0,
+      60.0
+     ],
+     "target": [
+      -150.0,
+      70.0,
+      -450.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "mirror": 4000,
+    "orbit": {
+     "zoomOut": 2.2,
+     "up": 0.7
+    }
+   },
+   "landmarks": [
+    {
+     "id": "hallgrimskirkja",
+     "name": "Hallgrímskirkja",
+     "kind": "Church",
+     "about": "Reykjavík's tallest church, 74.5 m. The stepped concrete front is shaped like basalt columns. Take the lift up the tower for the whole city.",
+     "pin": [
+      90,
+      84,
+      -200
+     ],
+     "lookY": 50,
+     "hours": 1.0,
+     "price": 1500,
+     "priceNote": "Tower ISK 1,500 adults, church free. Winter 10:00 to 17:00, tower to 16:45",
+     "viewDistance": 170,
+     "source": "https://www.hallgrimskirkja.is/en-gb/opnunartimar"
+    },
+    {
+     "id": "rainbow-street",
+     "name": "Rainbow Street",
+     "localName": "Skólavörðustígur",
+     "kind": "Street",
+     "about": "The shopping street that runs downhill from the church, with a rainbow painted down the middle. Wool shops, cafes and galleries on both sides.",
+     "pin": [
+      132,
+      20,
+      -120
+     ],
+     "hours": 0.75,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 60
+    },
+    {
+     "id": "harpa",
+     "name": "Harpa",
+     "kind": "Concert hall",
+     "about": "The glass concert hall on the harbour. Its facade panels light up in colour at night. Walk in for free, concerts cost extra.",
+     "pin": [
+      -40,
+      44,
+      -280
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free to walk in. Concerts extra",
+     "viewDistance": 170,
+     "lookY": 20
+    },
+    {
+     "id": "sun-voyager",
+     "name": "Sun Voyager",
+     "localName": "Sólfar",
+     "kind": "Sculpture",
+     "about": "A steel boat skeleton on the waterfront path, facing Esja across the bay. Best right at sunset or under the aurora.",
+     "pin": [
+      -30,
+      9,
+      -140
+     ],
+     "hours": 0.25,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 32
+    },
+    {
+     "id": "old-harbour",
+     "name": "Old Harbour",
+     "kind": "Harbour",
+     "about": "The working harbour next to Harpa. Whale watching and northern lights boat tours leave from here, and the old sheds are now fish restaurants.",
+     "pin": [
+      -70,
+      12,
+      -370
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free to walk. Boat tours extra",
+     "viewDistance": 70
+    },
+    {
+     "id": "tjornin",
+     "name": "Tjörnin",
+     "kind": "Pond",
+     "about": "The pond in the middle of town, next to City Hall. Swans and ducks live here year round, and it often freezes over in winter.",
+     "pin": [
+      20,
+      24,
+      -100
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 70
+    },
+    {
+     "id": "perlan",
+     "name": "Perlan",
+     "kind": "Museum",
+     "about": "A glass dome on top of six hot water tanks on Öskjuhlíð hill. Inside: an ice cave, a northern lights planetarium show and a 360° deck.",
+     "pin": [
+      240,
+      80,
+      -120
+     ],
+     "lookY": 55,
+     "hours": 2.5,
+     "price": 6590,
+     "priceNote": "Wonders of Iceland ISK 6,590 adults. Open 9:00 to 21:00",
+     "viewDistance": 130,
+     "source": "https://tourispo.com/museum/perlan-museum--wonders-of-iceland_rates-and-openinghours.html"
+    },
+    {
+     "id": "grotta",
+     "name": "Grótta Lighthouse",
+     "localName": "Grótta",
+     "kind": "Lighthouse",
+     "about": "A lighthouse at the end of the Seltjarnarnes point, away from city lights. One of the best spots in town to watch the aurora. The island is only reachable at low tide.",
+     "pin": [
+      -175,
+      28,
+      -40
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 60
+    },
+    {
+     "id": "sky-lagoon",
+     "name": "Sky Lagoon",
+     "kind": "Geothermal spa",
+     "about": "An oceanside geothermal pool in Kópavogur with an infinity edge over the sea and a seven-step bathing ritual. 15 minutes from downtown.",
+     "pin": [
+      32,
+      18,
+      -600
+     ],
+     "hours": 2.0,
+     "price": 13990,
+     "priceNote": "Saman Pass from ISK 13,990, more on weekends. 12+ only",
+     "viewDistance": 90,
+     "source": "https://guidetoiceland.is/travel-iceland/drive/sky-lagoon"
+    },
+    {
+     "id": "esja",
+     "name": "Mount Esja",
+     "kind": "Hike",
+     "about": "The mountain across the bay from the city. Most people hike up to the big boulder called Steinn. In winter you need spikes and short daylight.",
+     "pin": [
+      -880,
+      392,
+      -980
+     ],
+     "lookY": 240,
+     "hours": 4.0,
+     "price": 0,
+     "priceNote": "Free. Winter gear needed",
+     "viewDistance": 700
+    }
+   ]
   }
  ],
  "flightsCheckedOn": "2026-11-30",
@@ -1494,6 +1760,78 @@
    "stops": "1 stop",
    "source": "https://www.expedia.com/lp/flight-routes/air-china-from-roissy-charles-de-gaulle-to-incheon-intl/ca/cdg/icn",
    "note": "Lowest one-way Air China fare Expedia showed CDG to Incheon for Dec 3 to 10",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "new-york",
+    "reykjavik"
+   ],
+   "fareUSD": 331,
+   "time": "5h 45m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/JFK/KEF",
+   "note": "Lowest one-way fare Expedia showed JFK to Keflavík in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "reykjavik"
+   ],
+   "fareUSD": 77,
+   "time": "3h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/cdg/kef/paris-to-reykjavik",
+   "note": "Lowest one-way fare Expedia showed CDG to Keflavík in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "madrid",
+    "reykjavik"
+   ],
+   "fareUSD": 97,
+   "time": "4h 10m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/es/lp/flights/mad/kef/madrid-to-reykjavik",
+   "note": "Lowest one-way fare Expedia showed MAD to Keflavík",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "reykjavik"
+   ],
+   "fareUSD": 369,
+   "time": "19h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/icn/kef/seoul-to-reykjavik",
+   "note": "Lowest one-way fare Expedia showed ICN to Keflavík",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "tokyo",
+    "reykjavik"
+   ],
+   "fareUSD": 552,
+   "time": "19h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/kef/hnd/reykjavik-to-tokyo",
+   "note": "Lowest one-way fare Expedia showed Keflavík to Haneda",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "guatemala",
+    "reykjavik"
+   ],
+   "fareUSD": 730,
+   "time": "17h",
+   "stops": "2 stops",
+   "source": "https://www.expedia.com/lp/flights/6053902/1551/guatemala-city-to-husavik",
+   "note": "Lowest one-way fare Expedia showed GUA to Keflavík",
    "checkedOn": "2026-12-07"
   }
  ],
