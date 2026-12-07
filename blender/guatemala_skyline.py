@@ -288,6 +288,7 @@ def ground(x, y):
     rr = smooth(140, 230, x) * (1 - smooth(560, 760, y)) * smooth(60, 160, y)
     hr = rr * (60 + 22 * math.sin(y * 0.018) + 9 * vnoise(x, y, 2.0))
     hr += 38 * math.exp(-((x - 245) ** 2 / 900 + (y - 250) ** 2 / 1500)) * rr
+    hr *= 1 - smooth(430, 515, x)            # ease into the caldera rim instead of ending in a cliff
     # shore apron where the towns sit
     apron = 3.0 + 9.0 * smooth(110, 190, y) if (x > 20 and y > 100) else -3.0
     h = max(hv, hr, apron * smooth(15, 45, x) * smooth(95, 125, y))
@@ -337,14 +338,14 @@ volcano("Fuego Volcano", -1150, 1980, 400, 340, FAR_BANDS, 6, crater=0.035,
         lava=(-math.pi / 2, 0.22))
 
 # low ridges behind the lake, layered for depth like the poster
-for k, (yy, amp, rcol) in enumerate(((1150, 70, "#8F86B9"), (1500, 110, "#A797C4"), (2100, 160, "#BBA6CC"))):
+for k, (yy, amp, rcol) in enumerate(((2100, 180, "#BBA6CC"),)):
     bm = bmesh.new()
     pts = []
     for i in range(61):
         x = -2400 + 4800 * i / 60
         h = amp * (0.55 + 0.45 * math.sin(x * 0.004 + k * 1.3)) + 25 * vnoise(x, yy, k)
         pts.append((x, h))
-    vs = [(bm.verts.new((x, yy, -5)), bm.verts.new((x, yy + 40, h))) for x, h in pts]
+    vs = [(bm.verts.new((x, yy - 400, 60)), bm.verts.new((x, yy + 300, h))) for x, h in pts]
     for i in range(len(vs) - 1):
         bm.faces.new((vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]))
     obj_from_bm(f"Far Ridge {k}", bm, mat_basic(f"Far Ridge {k}", rcol, 0.95))
@@ -419,6 +420,95 @@ def town(name, x0, x1, y0, y1, spacing, keep=lambda x, y: True):
 town("San Pedro", 35, 125, 108, 175, 5.0, lambda x, y: (x - 78) ** 2 / 2300 + (y - 140) ** 2 / 1300 < 1)
 # San Juan La Laguna, the painted town, just right of it
 town("San Juan", 140, 190, 108, 150, 5.2, lambda x, y: (x - 165) ** 2 / 700 + (y - 128) ** 2 / 500 < 1)
+# ---------- the caldera rim: hills all the way around the lake ----------
+LCX, LCY, LRX, LRY = -50.0, 400.0, 760.0, 900.0
+
+
+def rim_r(x, y):
+    return math.hypot((x - LCX) / LRX, (y - LCY) / LRY)
+
+
+def rim(x, y):
+    r = rim_r(x, y)
+    if r < 0.9:
+        return -10.0
+    H = 175 + 45 * vnoise(x * 0.6, y * 0.6, 7.0)
+    t = smooth(0.92, 1.12, r)
+    h = 5.0 * smooth(0.9, 0.925, r) + H * t ** 1.6
+    h *= 1 - 0.35 * smooth(1.15, 1.6, r)          # rolling highlands beyond the rim
+    return h + 3 * vnoise(x * 3, y * 3, 9.0) - 1.5
+
+
+bm = bmesh.new()
+rows_ = []
+GX0, GX1, GY0, GY1, GN = -1500.0, 1300.0, -800.0, 1800.0, 96
+for j in range(GN + 1):
+    y = GY0 + (GY1 - GY0) * j / GN
+    rows_.append([bm.verts.new((GX0 + (GX1 - GX0) * i / GN, y, rim(GX0 + (GX1 - GX0) * i / GN, y))) for i in range(GN + 1)])
+for j in range(GN):
+    for i in range(GN):
+        bm.faces.new((rows_[j][i], rows_[j][i + 1], rows_[j + 1][i + 1], rows_[j + 1][i]))
+bmesh.ops.triangulate(bm, faces=bm.faces[:])
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) < -0.5], context="FACES")
+me = bpy.data.meshes.new("Caldera Rim")
+bm.to_mesh(me); bm.free()
+rim_cols = [("#4F7A3E", 0), ("#6E8C43", 1), ("#8C8A55", 2), ("#8E86B4", 3), ("#A897C6", 4), ("#E6A3A8", 5)]
+for c_, _ in rim_cols:
+    me.materials.append(mat_basic(f"Rim {c_}", c_, 0.92))
+random.seed(41)
+for p in me.polygons:
+    r = rim_r(p.center.x, p.center.y) + random.uniform(-0.04, 0.04)
+    z = p.center.z + random.uniform(-12, 12)
+    k = 3 if r > 1.25 else (4 if r > 1.45 else (0 if z < 50 else (1 if z < 110 else 2)))
+    if r > 1.45: k = 4
+    if p.normal.y < -0.35 and p.normal.z < 0.85 and random.random() < 0.6 and r < 1.3:
+        k = 5                                       # pink light on slopes facing the low sun
+    p.material_index = k
+link(bpy.data.objects.new("Caldera Rim", me))
+
+
+def rim_town(name, cx, cy, rad, n, palette, seed):
+    random.seed(seed)
+    placed = 0
+    for _ in range(n * 4):
+        if placed >= n: break
+        a = random.uniform(0, 2 * math.pi); d = rad * math.sqrt(random.random())
+        x, y = cx + math.cos(a) * d, cy + math.sin(a) * d * 0.7
+        z = rim(x, y)
+        if z < 1.0 or z > 70: continue
+        k = random.choice(palette)
+        w, dd, h = random.uniform(2.6, 4.2), random.uniform(2.6, 3.8), random.uniform(2.6, 5.0)
+        add_box(bmh[k], x, y, z - 3.0, w, dd, h + 3.0)
+        if random.random() < 0.55:
+            vs = [bm_tin.verts.new((x + sx * w * 0.56, y + sy * dd * 0.58, z + h + (0.9 if sy > 0 else 0.1))) for sx in (-1, 1) for sy in (-1, 1)]
+            bm_tin.faces.new((vs[0], vs[2], vs[3], vs[1]))
+        else:
+            roof(bm_tile, x, y, z + h, w * 0.56, dd * 0.56, random.uniform(0.8, 1.4))
+        placed += 1
+    counts[name] = placed
+
+
+def rim_tree(x, y, s=1.0):
+    z = rim(x, y) - 0.5
+    if z < 0.5: return
+    add_box(bm_trunk, x, y, z, 0.35 * s, 0.35 * s, 1.6 * s)
+    for _ in range(2):
+        add_ico(bm_tree if random.random() < 0.5 else bm_tree2, (x + random.uniform(-1, 1) * s, y + random.uniform(-1, 1) * s,
+                z + 2.2 * s + random.uniform(0, 1) * s), random.uniform(1.4, 2.1) * s, 0)
+
+
+# Panajachel: the biggest town and boat hub, on the north shore
+rim_town("Panajachel", -560, -180, 70, 150, list(range(len(M_HOUSES))), 61)
+# Santa Catarina Palopó: houses painted in blues and turquoise with Maya patterns
+rim_town("Santa Catarina", -760, 170, 34, 70, [1, 1, 6, 6, 3, 5], 62)
+# Reserva Natural Atitlán: forest, trails and hanging bridges just outside Panajachel
+random.seed(63)
+for _ in range(140):
+    rim_tree(-420 + random.uniform(-45, 45), -330 + random.uniform(-30, 30), random.uniform(1.0, 1.6))
+for _ in range(260):                                         # scattered trees on the rim slopes
+    a = random.uniform(0, 2 * math.pi); r = random.uniform(0.94, 1.05)
+    rim_tree(LCX + math.cos(a) * LRX * r, LCY + math.sin(a) * LRY * r, random.uniform(1.2, 2.0))
+
 # coffee and avocado on the slopes above the towns
 random.seed(4)
 for _ in range(240):
@@ -443,7 +533,7 @@ obj_from_bm("Santiago Shore", bm, mat_basic("Santiago Shore", "#6E8C55", 0.95))
 
 # ---------- churches ----------
 def church(name, x, y, s=1.0, rot=0.0):
-    z = ground(x, y) if name != "Santiago Church" else 1.5
+    z = ground(x, y) if name in ("San Pedro Church",) else (1.5 if name == "Santiago Church" else rim(x, y))
     bw, bt, bd = bmesh.new(), bmesh.new(), bmesh.new()
     add_box(bw, 0, 0, -1, 9 * s, 18 * s, 10 * s)                     # nave
     add_box(bw, 0, -9.2 * s, -1, 12 * s, 1.6 * s, 14 * s)            # facade
@@ -461,6 +551,8 @@ def church(name, x, y, s=1.0, rot=0.0):
 
 
 church("San Pedro Church", 70, 128, 0.8, -0.25)
+church("Panajachel Church", -575, -215, 0.9, 0.6)
+church("Santa Catarina Church", -768, 182, 0.7, 1.1)
 church("Santiago Church", -40, 610, 1.4, 0.15)
 
 # San Juan's painted mural walls along the shore
@@ -502,6 +594,16 @@ obj_from_bm("Trees", bm_tree, M_TREE)
 obj_from_bm("Coffee Trees", bm_tree2, M_TREE2)
 obj_from_bm("Tree Trunks", bm_trunk, M_TRUNK)
 
+bm = bmesh.new()                                          # Panajachel's public dock and the reserve's hanging bridge
+add_box(bm, -515, -165, 0.3, 3.0, 22, 0.5)
+for k in range(0, 22, 3):
+    add_box(bm, -516.2, -155 + k * -1, -2, 0.3, 0.3, 2.6)
+bz0 = rim(-440, -330) + 14
+add_box(bm, -420, -330, bz0, 40, 1.0, 0.25)
+for sx in (-20, 20):
+    add_box(bm, -420 + sx, -330, bz0 - 14, 0.6, 0.6, 16)
+obj_from_bm("Panajachel Dock", bm, M_DOCK)
+
 # ---------- the lake ----------
 bm = bmesh.new()
 vs = [bm.verts.new(p) for p in ((-2600, -300, 0), (2600, -300, 0), (2600, 2600, 0), (-2600, 2600, 0))]
@@ -528,6 +630,7 @@ def lancha(name, x, y, rot, scale=1.0):
 
 
 lancha("Lancha", 22, 10, -0.5)
+lancha("Lancha Panajachel", -505, -150, 1.2, 1.0)
 lancha("Lancha Far", -60, 260, 0.9, 1.1)
 bm = bmesh.new()
 add_box(bm, 0, 0, -0.1, 1.1, 6.0, 0.6)
