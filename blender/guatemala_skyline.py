@@ -291,17 +291,19 @@ def ground(x, y):
     # shore apron where the towns sit
     apron = 3.0 + 9.0 * smooth(110, 190, y) if (x > 20 and y > 100) else -3.0
     h = max(hv, hr, apron * smooth(15, 45, x) * smooth(95, 125, y))
+    if h < 0.3:
+        return -4.0                     # open lake: keep it under the water, no stray islands
     return h + 1.2 * vnoise(x, y, 5.0) - 1.0
 
 
 bm = bmesh.new()
-nx, ny = 110, 90
+nx, ny = 140, 90
 rows = []
 for j in range(ny + 1):
     y = 95 + (720 - 95) * (j / ny) ** 1.15
     row = []
     for i in range(nx + 1):
-        x = -40 + (520 + 40) * (i / nx)
+        x = -190 + (520 + 190) * (i / nx)   # wide enough for the whole volcano, no cut edge
         row.append(bm.verts.new((x, y, ground(x, y))))
     rows.append(row)
 for j in range(ny):

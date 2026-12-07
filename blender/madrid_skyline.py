@@ -208,13 +208,13 @@ def hz(x, y):
     return 1.5 + 27.0 * smooth(8.0, 62.0, y) + 3.0 * math.sin(x * 0.05) * smooth(8.0, 40.0, y)
 
 bm = bmesh.new()
-nx, ny = 120, 60
+nx, ny = 150, 70
 rows = []
 for j in range(ny + 1):
-    y = 5.5 + (220.0 - 5.5) * (j / ny) ** 1.4
+    y = 5.5 + (520.0 - 5.5) * (j / ny) ** 1.5      # reaches past the Cuatro Torres so nothing floats
     row = []
     for i in range(nx + 1):
-        x = -170 + 340 * i / nx
+        x = -300 + 600 * i / nx
         row.append(bm.verts.new((x, y, hz(x, y) - 0.6)))
     rows.append(row)
 for j in range(ny):

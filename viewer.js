@@ -338,6 +338,7 @@ export async function createViewer(stage, data, hooks = {}) {
   function useGlobe(lat, lon, dist) {
     mode = "globe"; composer = null;
     controls.target.set(0, 0, 0);
+    controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
     controls.minDistance = 1.35; controls.maxDistance = 8; controls.enableZoom = true;
     controls.minPolarAngle = 0.15; controls.maxPolarAngle = Math.PI - 0.15;
     controls.rotateSpeed = 0.45; controls.autoRotateSpeed = 0.35;
@@ -346,12 +347,22 @@ export async function createViewer(stage, data, hooks = {}) {
     resize();
   }
 
+  let cityMax = 420, cityFloor = 2;
   async function enterCity(c, onProgress, onLoaded) {
     const entry = await getCity(c, onProgress);
     city = entry; mode = "city";
     const cam = c.scene.camera, arrive = v3(cam.position), target = v3(cam.target);
-    controls.minDistance = 6; controls.maxDistance = Math.max(420, arrive.distanceTo(target) * 1.4); controls.enableZoom = true; controls.rotateSpeed = 0.6;
-    controls.minPolarAngle = 0.2; controls.maxPolarAngle = Math.PI * 0.495; controls.autoRotate = false;
+    // keep the camera in the part of the model that was built to be seen: a little further out than the
+    // arrival shot at most, and only so far around the sides or overhead that the model's edges stay out of view
+    const off = arrive.clone().sub(target), d0 = off.length();
+    const az = Math.atan2(off.x, off.z), pol = Math.acos(THREE.MathUtils.clamp(off.y / d0, -1, 1));
+    cityMax = d0 * 1.12;
+    controls.minDistance = 6; controls.maxDistance = cityMax; controls.enableZoom = true; controls.rotateSpeed = 0.6;
+    controls.minAzimuthAngle = az - 0.85; controls.maxAzimuthAngle = az + 0.85;
+    controls.minPolarAngle = Math.max(0.75, pol - 0.4);
+    controls.maxPolarAngle = pol + 0.02;          // never lower than the arrival shot, which sits just above the water
+    cityFloor = Math.min(arrive.y, 3);
+    controls.autoRotate = false;
     resize(); buildPost();
     // start high above and behind the arrival point, then glide down to it
     const start = arrive.clone().add(new THREE.Vector3(0, 70, 70));
@@ -382,11 +393,12 @@ export async function createViewer(stage, data, hooks = {}) {
     const away = v3(city.data.scene.camera.position).sub(target); away.y = 0; away.normalize();
     const pos = target.clone().add(away.multiplyScalar(dist)).add(new THREE.Vector3(0, dist * 0.22, 0));
     pos.y = Math.max(pos.y, 3);
+    controls.maxDistance = Math.max(cityMax, dist * 1.1);
     return moveCityCamera(pos, target);
   }
 
   function resetView() {
-    if (mode === "city") return moveCityCamera(v3(city.data.scene.camera.position), v3(city.data.scene.camera.target));
+    if (mode === "city") { controls.maxDistance = cityMax; return moveCityCamera(v3(city.data.scene.camera.position), v3(city.data.scene.camera.target)); }
     if (mode === "globe") return tween(0.8, ((d0) => (t) => { camera.position.setLength(THREE.MathUtils.lerp(d0, GD, ease(t))); camera.lookAt(0, 0, 0); })(camera.position.length()));
   }
 
@@ -451,7 +463,11 @@ export async function createViewer(stage, data, hooks = {}) {
     }
     controls.enabled = mode !== "intro" && !busy;
     if (mode === "intro") { introT += dt; setIntro(introP); }
-    else if (!busy) controls.update();
+    else if (!busy) {
+      controls.update();
+      // zooming out while looking up would sink the camera under the water or the ground
+      if (mode === "city" && camera.position.y < cityFloor) { camera.position.y = cityFloor; camera.lookAt(controls.target); }
+    }
     if (mode === "city") {
       city.mixer?.update(dt);
       if (composer) composer.render(dt); else renderer.render(city.scene, camera);
