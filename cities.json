@@ -186,6 +186,36 @@
      "price": 0,
      "priceNote": "Free, no ticket needed",
      "viewDistance": 36
+    },
+    {
+     "id": "grand-central",
+     "name": "Grand Central Terminal",
+     "kind": "Train station",
+     "about": "The 1913 station next to the Chrysler Building. Look up at the green ceiling painted with the constellations, then get food on the lower level.",
+     "pin": [
+      13,
+      7,
+      -44
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free to walk in",
+     "viewDistance": 40
+    },
+    {
+     "id": "central-park",
+     "name": "Central Park",
+     "kind": "Park",
+     "about": "843 acres of lawns, lakes and paths in the middle of Manhattan. Walk from the Reservoir down to Bethesda Terrace.",
+     "pin": [
+      0,
+      4,
+      -95
+     ],
+     "hours": 3.0,
+     "price": 0,
+     "priceNote": "Free, open park",
+     "viewDistance": 95
     }
    ],
    "airport": "JFK",
@@ -433,6 +463,22 @@
      "price": 0,
      "priceNote": "Free, open park",
      "viewDistance": 36
+    },
+    {
+     "id": "shibuya-crossing",
+     "name": "Shibuya Crossing",
+     "localName": "渋谷スクランブル交差点",
+     "kind": "Street",
+     "about": "The scramble crossing where every light turns red at once and hundreds of people cross from all sides under giant screens.",
+     "pin": [
+      -62,
+      3,
+      -40
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free to cross",
+     "viewDistance": 55
     }
    ],
    "airport": "HND",
@@ -647,6 +693,37 @@
      "price": 0,
      "priceNote": "Free to see from the street",
      "viewDistance": 160
+    },
+    {
+     "id": "plaza-mayor",
+     "name": "Plaza Mayor",
+     "kind": "Square",
+     "about": "A closed square of red arcaded houses from the 1600s, with a statue of Philip III on horseback in the middle. Cafés line the arcades.",
+     "pin": [
+      70,
+      42,
+      -110
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free, open square",
+     "viewDistance": 70
+    },
+    {
+     "id": "retiro",
+     "name": "Retiro Park",
+     "localName": "Parque del Retiro",
+     "kind": "Park",
+     "about": "Madrid's big park, with a pond you can row on in front of the Alfonso XII monument. The Crystal Palace is a short walk away.",
+     "pin": [
+      211,
+      36,
+      -158
+     ],
+     "hours": 2.0,
+     "price": 0,
+     "priceNote": "Free to enter, rowing boats are extra",
+     "viewDistance": 110
     }
    ],
    "airport": "MAD",
@@ -758,7 +835,11 @@
      "hfov": 69.4
     },
     "night": true,
-    "mirror": 1600
+    "mirror": 1600,
+    "orbit": {
+     "zoomOut": 1.3,
+     "up": 0.35
+    }
    },
    "landmarks": [
     {

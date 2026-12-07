@@ -319,3 +319,5 @@ html.wide .plan { columns: 2; column-gap: 22px; } html.wide .plan > * { break-in
 .setup select option, .setup select optgroup { color: #16171A; background: #F4F2EC; }
 .exports .btn:disabled { opacity: .45; cursor: default; }
 @media (max-width: 760px) { .tripHead h2 { display: none; } }
+.chrome, #pins { -webkit-user-select: none; user-select: none; }
+.chrome input, .chrome select { -webkit-user-select: text; user-select: text; }

@@ -320,7 +320,8 @@ for i, (x, h, w) in enumerate(((128, 62, 7), (142, 66, 6.5), (156, 58, 7.5), (17
     box(f"Cuatro Torres {i + 1}", x, 330 + i * 6, hz(x, 330) - 0.6, w, w, h, M_TOWERS)
 
 # ---------- the old town climbing the hill ----------
-keep_clear = [(PAL_X, PAL_Y, 0, 30, 14), (ALM_X, ALM_Y, 0, 13, 24), (66.0, 58.0, 0, 7, 8), (-78.0, 60.0, 0, 8, 15)]
+keep_clear = [(PAL_X, PAL_Y, 0, 30, 14), (ALM_X, ALM_Y, 0, 13, 24), (66.0, 58.0, 0, 7, 8), (-78.0, 60.0, 0, 8, 15),
+              (70.0, 110.0, 0, 16, 13)]   # last: Plaza Mayor
 def free(x, y):
     for cx, cy, _, hw, hd in keep_clear:
         if abs(x - cx) < hw and abs(y - cy) < hd:
@@ -344,15 +345,23 @@ def cypress(x, y, s=1.0):
 
 nb = 0
 y = 10.0
-while y < 150.0:
-    x = -150.0
+while y < 270.0:
+    x = -280.0
     depth = random.uniform(3.6, 5.2)
-    while x < 150.0:
+    while x < 280.0:
         w = random.uniform(3.2, 6.5)
         yy = y + random.uniform(-0.8, 0.8)
         garden = (-48 < x < 6 and 28 < yy < 62)                 # Campo del Moro below the palace
+        retiro = (170 < x < 250 and 120 < yy < 200)               # Retiro Park, east of the center
+        if retiro and free(x, yy):
+            if random.random() < 0.3 and not (190 < x < 232 and 146 < yy < 166):
+                tree(x + random.uniform(-1.5, 1.5), yy, random.uniform(1.0, 1.5))
+            x += w * random.uniform(0.98, 1.08); continue
+        outer = abs(x) > 150 or yy > 150                          # the newer, wider part of town: a bit looser
+        if outer and random.random() < 0.55:
+            x += w * random.uniform(0.98, 1.08); continue
         if free(x, yy):
-            if garden or random.random() < 0.07:
+            if garden or random.random() < (0.02 if outer else 0.07):
                 for _ in range(2):
                     tree(x + random.uniform(-1.5, 1.5), yy + random.uniform(-1.5, 1.5), random.uniform(1.0, 1.4))
                 if random.random() < 0.4:
@@ -381,6 +390,42 @@ obj_from_bm("Trees", bmt, M_TREE)
 obj_from_bm("Cypresses", bmc, M_TREE_DARK)
 obj_from_bm("Tree Trunks", bmk, M_TRUNK)
 
+# ---------- Plaza Mayor: a closed square of red arcaded houses ----------
+PMX, PMY = 70.0, 110.0
+PZ = hz(PMX, PMY) - 0.5
+M_PM = mat_facade("Plaza Mayor Walls", "#B4553E", 0.8, 1.7, 0.32, "#3B2B2A")
+M_PM_ARCH = mat_basic("Plaza Mayor Arcade", "#4A2C26", 0.9)
+M_SLATE = mat_basic("Slate Spires", "#46506A", 0.7)
+bp, ba, bsl = bmesh.new(), bmesh.new(), bmesh.new()
+for (cx, cy, w, d) in ((PMX, PMY - 11, 30, 4), (PMX, PMY + 11, 30, 4), (PMX - 13, PMY, 4, 18), (PMX + 13, PMY, 4, 18)):
+    add_box(bp, cx, cy, PZ, w, d, 10.5)
+for (cx, cy, w, d) in ((PMX, PMY - 8.9, 22, 0.2), (PMX, PMY + 8.9, 22, 0.2), (PMX - 10.9, PMY, 0.2, 14), (PMX + 10.9, PMY, 0.2, 14)):
+    add_box(ba, cx, cy, PZ, w, d, 2.6)                      # dark arcade band on the inside
+for sx in (-1, 1):                                          # the two slate towers of the Casa de la Panadería
+    add_box(bsl, PMX + sx * 7, PMY + 11, PZ + 10.5, 2.4, 2.4, 2.0)
+    add_cone(bsl, PMX + sx * 7, PMY + 11, PZ + 12.5, 1.7, 0.05, 4.2, 4, math.pi / 4)
+add_box(bsl, PMX, PMY, PZ, 1.6, 2.6, 2.2)                   # Philip III on his horse, very roughly
+add_box(bsl, PMX, PMY, PZ + 2.2, 0.9, 2.2, 1.2)
+box("Plaza Mayor Paving", PMX, PMY, PZ, 22, 18, 0.6, M_STONE)
+obj_from_bm("Plaza Mayor", bp, M_PM)
+obj_from_bm("Plaza Mayor Arcade", ba, M_PM_ARCH)
+obj_from_bm("Plaza Mayor Spires", bsl, M_SLATE)
+
+# ---------- Retiro Park: the big pond and the Alfonso XII monument ----------
+RZ = hz(211, 156)
+M_POND = mat_basic("Retiro Pond", "#3F86C9", 0.06)
+M_MON = mat_basic("Retiro Monument", "#E4D9C3", 0.8)
+box("Retiro Pond", 211, 156, RZ - 0.3, 40, 18, 0.5, M_POND)
+bmn = bmesh.new()
+for k in range(-5, 6):                                      # colonnade on the far side of the pond
+    add_box(bmn, 211 + k * 2.2, 168, RZ, 0.8, 0.8, 5.5)
+add_box(bmn, 211, 168, RZ + 5.5, 26, 1.6, 0.9)
+add_box(bmn, 211, 166, RZ, 3.0, 3.0, 9.0)                  # column with the king on top
+add_box(bmn, 211, 166, RZ + 9.0, 1.4, 2.0, 2.0)
+for i in range(6):                                          # rowing boats
+    add_box(bmn, 198 + i * 5.3, 150 + (i % 2) * 5, RZ + 0.2, 0.9, 2.2, 0.35)
+obj_from_bm("Retiro Monument", bmn, M_MON)
+
 # ---------- Templo de Debod (Parque del Oeste) ----------
 M_SANDSTONE = mat_basic("Debod Sandstone", "#E2C08C", 0.85)
 M_SAND_SHADE = mat_basic("Debod Shade", "#C9A36E", 0.85)
@@ -402,11 +447,11 @@ for b_, m_, nm in ((bs, M_SANDSTONE, "Templo de Debod"), (bd, M_SAND_SHADE, "Tem
     o = obj_from_bm(nm, b_, m_); o.location = (DBX, DBY, DZ)
 
 # ---------- riverbank promenade with Madrid street lamps ----------
-box("River Wall", 0, 5.0, -1.0, 340, 1.4, 2.6, M_STONE_SHADE)
-box("Promenade", 0, 7.0, 1.3, 340, 3.0, 0.3, M_STONE)
+box("River Wall", 0, 5.0, -1.0, 600, 1.4, 2.6, M_STONE_SHADE)
+box("Promenade", 0, 7.0, 1.3, 600, 3.0, 0.3, M_STONE)
 bmi = bmesh.new(); bml = bmesh.new()
-for i in range(34):
-    x = -130 + i * 8.0
+for i in range(70):
+    x = -276 + i * 8.0
     add_box(bmi, x, 6.3, 1.6, 0.16, 0.16, 3.6)
     add_box(bmi, x, 6.3, 1.6, 0.45, 0.45, 0.5)
     add_cone(bmi, x, 6.3, 5.2, 0.15, 0.42, 0.3, 4)
@@ -440,7 +485,7 @@ segovia(-82.0)
 bm = bmesh.new()
 bmesh.ops.create_grid(bm, x_segments=90, y_segments=50, size=1.0)
 for v in bm.verts:
-    v.co.x *= 140; v.co.y = v.co.y * 55 - 50
+    v.co.x *= 300; v.co.y = v.co.y * 150 - 145
     v.co.z = random.uniform(-0.07, 0.07)
 obj_from_bm("Manzanares River", bm, M_WATER)
 bm = bmesh.new()

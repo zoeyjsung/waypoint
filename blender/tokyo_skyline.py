@@ -358,17 +358,17 @@ def generic(name, x, y, w, d, h, mats=M_WALLS):
     o = obj_from_bm(name, bm, mat); o.location = (x, y, 0)
     return top
 
-keep_clear = [(-12.0, 34.0, 7.0), (31.0, 22.0, 7.5), (7.0, 15.0, 10.5)]
+keep_clear = [(-12.0, 34.0, 7.0), (31.0, 22.0, 7.5), (7.0, 15.0, 10.5), (-62.0, 40.0, 11.0)]   # last: Shibuya Crossing
 def clear(x, y):
     return all(math.hypot(x - lx, y - ly) > r for lx, ly, r in keep_clear)
 
 rows = [((19.0, 28.0), (5.0, 12.0)), ((28.0, 42.0), (8.0, 18.0)),
-        ((42.0, 60.0), (9.0, 19.0)), ((60.0, 80.0), (10.0, 21.0))]
+        ((42.0, 60.0), (9.0, 19.0)), ((60.0, 80.0), (10.0, 21.0)), ((80.0, 98.0), (9.0, 20.0))]
 n = 0
 tops = []
 for (y0, y1), (h0, h1) in rows:
-    x = -75.0
-    while x < 75.0:
+    x = -150.0
+    while x < 150.0:
         w = random.uniform(2.6, 6.0); d = random.uniform(2.6, 5.5)
         y = random.uniform(y0, y1)
         if clear(x, y):
@@ -397,10 +397,37 @@ for b, m in zip(bms, M_NEON):
     obj_from_bm("Neon Signs " + m.name.split()[-1], b, m)
 obj_from_bm("Rooftop Beacons", bmb, M_RED_BEACON)
 
-for i in range(80):
-    x = random.uniform(-140, 140); y = random.uniform(85, 150)
+for i in range(200):
+    x = random.uniform(-280, 280); y = random.uniform(102, 270)
     w = random.uniform(3.5, 8); h = random.uniform(8, 22)
     box(f"Tokyo Far Bldg {i:02d}", x, y, 0, w, w * random.uniform(0.7, 1.2), h, M_FAR)
+
+# ---------- Shibuya Crossing: the scramble, ringed by screens ----------
+SX, SY = -62.0, 40.0
+M_ASPHALT = mat_basic("Shibuya Asphalt", "#2A2F45", 0.9)
+M_ZEBRA = mat_basic("Shibuya Zebra", "#E8E6F0", 0.7)
+M_SCREEN = [mat_basic(f"Shibuya Screen {i}", c, 0.4, c, 4.0) for i, c in enumerate(("#7FD8FF", "#FF8FB8", "#FFE08A"))]
+box("Shibuya Crossing", SX, SY, 0, 20, 20, 0.35, M_ASPHALT)
+bz = bmesh.new()
+for side in range(4):                                    # stripes on all four sides
+    for k in range(-4, 5):
+        off = k * 1.4
+        if side == 0: add_box(bz, SX + off, SY - 6.5, 0.35, 0.7, 3.0, 0.03)
+        if side == 1: add_box(bz, SX + off, SY + 6.5, 0.35, 0.7, 3.0, 0.03)
+        if side == 2: add_box(bz, SX - 6.5, SY + off, 0.35, 3.0, 0.7, 0.03)
+        if side == 3: add_box(bz, SX + 6.5, SY + off, 0.35, 3.0, 0.7, 0.03)
+for k in range(-3, 4):                                   # the diagonal that makes it a scramble
+    add_box(bz, SX + k * 1.3, SY + k * 1.3, 0.36, 0.7, 0.7, 0.03)
+obj_from_bm("Shibuya Zebra", bz, M_ZEBRA)
+bsc = [bmesh.new() for _ in M_SCREEN]
+for i, (bx, by, h) in enumerate(((SX - 13, SY + 4, 20), (SX + 4, SY + 13, 24), (SX + 13, SY - 3, 16), (SX - 6, SY + 14, 18))):
+    generic(f"Shibuya Tower {i}", bx, by, 7, 7, h)
+    sx = bx + (3.6 if bx < SX else -3.6) if abs(bx - SX) > 9 else bx
+    sy = by - 3.6 if abs(bx - SX) <= 9 else by
+    w_, d_ = (0.2, 5.0) if abs(bx - SX) > 9 else (5.0, 0.2)
+    add_box(bsc[i % 3], sx, sy, h * 0.45, w_, d_, h * 0.35)
+for b, m in zip(bsc, M_SCREEN):
+    obj_from_bm(m.name, b, m)
 
 # ---------- ground, embankment, sakura, stone lanterns ----------
 box("Tokyo Land", 0, 300, -1.0, 600, 590, 1.4, M_LAND)
@@ -437,7 +464,7 @@ obj_from_bm("Stone Lantern Lights", bml, M_LIGHT)
 bm = bmesh.new()
 bmesh.ops.create_grid(bm, x_segments=90, y_segments=50, size=1.0)
 for v in bm.verts:
-    v.co.x *= 110; v.co.y = v.co.y * 50 - 45
+    v.co.x *= 300; v.co.y = v.co.y * 140 - 135
     v.co.z = random.uniform(-0.06, 0.06)
 obj_from_bm("Tokyo Water", bm, M_WATER)
 bm = bmesh.new()

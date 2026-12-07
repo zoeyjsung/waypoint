@@ -217,7 +217,7 @@ def generic(name, x, y, w, d, h):
             add_box(bm, 0, 0, top + 0.8, 0.12, 0.12, random.uniform(1.5, 3.5))
         r = obj_from_bm(name + " Roof", bm, M_ROOF); r.location = (x, y, 0); r.rotation_euler.z = rot
 
-keep_clear = [(-4.0, 22.0, 4.0), (9.0, 34.0, 4.5), (17.0, 40.0, 3.5)]
+keep_clear = [(-4.0, 22.0, 4.0), (9.0, 34.0, 4.5), (17.0, 40.0, 3.5), (13.0, 46.0, 5.0)]   # last: Grand Central
 def clear_of_landmarks(x, y):
     return all(math.hypot(x - lx, y - ly) > r for lx, ly, r in keep_clear)
 
@@ -226,22 +226,25 @@ rows = [  # y range, height range, gap
     ((15.0, 24.0), (6.0, 16.0)),
     ((24.0, 34.0), (9.0, 22.0)),
     ((34.0, 48.0), (10.0, 26.0)),
+    ((48.0, 72.0), (8.0, 24.0)),            # midtown north, out to Central Park
 ]
 n = 0
 for (y0, y1), (h0, h1) in rows:
-    x = -40.0
-    while x < 40.0:
+    x = -110.0 if y0 < 48 else -60.0
+    while x < (110.0 if y0 < 48 else 60.0):
         w = random.uniform(2.4, 5.5); d = random.uniform(2.4, 5.0)
         y = random.uniform(y0, y1)
         if clear_of_landmarks(x, y):
             h = random.uniform(h0, h1)
             if abs(x + 4.0) < 7 and y < 22:        # keep One WTC readable
                 h = min(h, 13.0)
+            if abs(x) > 45:                         # lower toward the edges of the island
+                h *= random.uniform(0.45, 0.75)
             generic(f"Building {n:03d}", x, y, w, d, h); n += 1
         x += w * random.uniform(0.75, 1.15)
 
 # ---------- ground, shore, trees, street lights ----------
-box("Land", 0, 45, -1.0, 200, 78, 1.4, M_LAND)
+box("Land", 0, 166, -1.0, 560, 320, 1.4, M_LAND)
 box("Shore Edge", 0, 6.0, 0.2, 200, 0.35, 0.3, M_SHORE)
 bm = bmesh.new()
 for i in range(70):
@@ -261,7 +264,7 @@ obj_from_bm("Street Lights", bm, M_LIGHT)
 bm = bmesh.new()
 bmesh.ops.create_grid(bm, x_segments=90, y_segments=50, size=1.0)
 for v in bm.verts:
-    v.co.x *= 100; v.co.y = v.co.y * 45 - 39
+    v.co.x *= 280; v.co.y = v.co.y * 140 - 134
     v.co.z = random.uniform(-0.07, 0.07)
 obj_from_bm("Water", bm, M_WATER)
 bm = bmesh.new()
@@ -399,8 +402,9 @@ obj_from_bm("Water Towers", bm, M_WOOD)
 
 # ---------- hazy distant skyline layers ----------
 M_FAR = mat_building("Far Buildings", "#26336A", 0.18, 2.0)
-for i in range(60):
-    x = random.uniform(-90, 90); y = random.uniform(55, 95)
+for i in range(170):
+    x = random.uniform(-220, 220); y = random.uniform(118, 260)
+    if abs(x) < 30 and y < 120: continue
     w = random.uniform(3, 7); h = random.uniform(8, 30)
     box(f"Far Building {i:02d}", x, y, 0, w, w * random.uniform(0.7, 1.2), h, M_FAR)
 
@@ -517,6 +521,46 @@ for i in range(40):
     bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r,
         matrix=Matrix.Translation((p.x, p.y, 0.6 + r * 0.7)) @ Matrix.Diagonal((1, 1, 0.85, 1)))
 obj_from_bm("Brooklyn Trees", bm, M_TREE)
+
+# ---------- Grand Central Terminal, next to the Chrysler Building ----------
+M_GC = mat_basic("Grand Central Stone", "#B9A98C", 0.85)
+M_GC_WIN = mat_basic("Grand Central Windows", WINDOW, 0.4, WINDOW, 6.0)
+GX, GY = 13.0, 46.0
+bs, bw = bmesh.new(), bmesh.new()
+add_box(bs, GX, GY, 0, 9.0, 5.0, 4.2)                     # main hall
+add_box(bs, GX, GY - 2.6, 4.2, 9.4, 0.5, 0.5)              # cornice
+add_box(bs, GX, GY - 2.6, 4.7, 2.6, 0.4, 1.0)              # clock and statue group
+add_ico(bs, (GX, GY - 2.85, 5.1), 0.35)
+for k in (-2.6, 0.0, 2.6):                                 # the three tall arched windows
+    add_box(bw, GX + k, GY - 2.55, 1.0, 1.6, 0.1, 2.6)
+obj_from_bm("Grand Central Terminal", bs, M_GC)
+obj_from_bm("Grand Central Windows", bw, M_GC_WIN)
+
+# ---------- Central Park, at the north end of the extended island ----------
+M_PARK = mat_basic("Central Park Lawn", "#16243A", 0.95)
+M_POND = mat_basic("Central Park Pond", "#2B3E78", 0.15)
+box("Central Park", 0, 95, 0, 40, 44, 0.45, M_PARK)
+box("The Reservoir", 4, 104, 0.3, 14, 9, 0.2, M_POND)
+bm = bmesh.new()
+for i in range(160):
+    x = random.uniform(-19, 19); y = random.uniform(74, 116)
+    if abs(x - 4) < 8 and abs(y - 104) < 5.5: continue
+    r = random.uniform(0.9, 1.6)
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r,
+        matrix=Matrix.Translation((x, y, 0.5 + r * 0.7)) @ Matrix.Diagonal((1, 1, 0.85, 1)))
+obj_from_bm("Central Park Trees", bm, M_TREE)
+k = 0
+for side in (-1, 1):                                      # apartment walls on both sides of the park
+    y = 74.0
+    while y < 117:
+        w = random.uniform(3, 5)
+        generic(f"Park Side {k:03d}", side * random.uniform(23, 26), y, random.uniform(3, 5), w, random.uniform(10, 24)); k += 1
+        y += w * 1.05
+y = -24.0                                                 # and along the far end
+while y < 24:
+    w = random.uniform(3, 5)
+    generic(f"Park End {k:03d}", y, 120, w, random.uniform(3, 5), random.uniform(10, 22)); k += 1
+    y += w * 1.05
 
 # ---------- Statue of Liberty on Liberty Island ----------
 M_COPPER = mat_basic("Liberty Copper", "#79B39E", 0.6, "#79B39E", 0.25)

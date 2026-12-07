@@ -356,10 +356,11 @@ export async function createViewer(stage, data, hooks = {}) {
     // arrival shot at most, and only so far around the sides or overhead that the model's edges stay out of view
     const off = arrive.clone().sub(target), d0 = off.length();
     const az = Math.atan2(off.x, off.z), pol = Math.acos(THREE.MathUtils.clamp(off.y / d0, -1, 1));
-    cityMax = d0 * 1.12;
+    const orb = c.scene.orbit || {};
+    cityMax = d0 * (orb.zoomOut || 1.8);
     controls.minDistance = 6; controls.maxDistance = cityMax; controls.enableZoom = true; controls.rotateSpeed = 0.6;
-    controls.minAzimuthAngle = az - 0.85; controls.maxAzimuthAngle = az + 0.85;
-    controls.minPolarAngle = Math.max(0.75, pol - 0.4);
+    controls.minAzimuthAngle = az - 1.4; controls.maxAzimuthAngle = az + 1.4;
+    controls.minPolarAngle = Math.max(0.5, pol - (orb.up || 0.75));
     controls.maxPolarAngle = pol + 0.02;          // never lower than the arrival shot, which sits just above the water
     cityFloor = Math.min(arrive.y, 3);
     controls.autoRotate = false;

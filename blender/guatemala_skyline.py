@@ -310,6 +310,8 @@ for j in range(ny):
     for i in range(nx):
         bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
+# drop the parts that sit under the lake, so no flat slab shows through the water
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) < -0.5], context="FACES")
 me = bpy.data.meshes.new("San Pedro Slopes")
 bm.to_mesh(me); bm.free()
 slope_mats = [mat_basic(f"Slope {k}", c, 0.92) for k, (c, _) in enumerate(NEAR_BANDS)]
