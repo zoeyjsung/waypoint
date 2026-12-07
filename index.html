@@ -28,19 +28,14 @@
 <section id="intro" aria-label="Introduction">
   <div class="introStage">
     <div class="layer cabin" aria-hidden="true"><div class="porthole"><div class="shade"></div></div></div>
-    <div class="layer postcards" aria-hidden="true">
-      <figure class="pc pc1"><img src="new-york.webp" alt=""><figcaption>New York, night</figcaption></figure>
-      <figure class="pc pc2"><img src="tokyo.webp" alt=""><figcaption>Tokyo, dusk</figcaption></figure>
-      <figure class="pc pc3"><img src="madrid.webp" alt=""><figcaption>Madrid, afternoon</figcaption></figure>
-      <figure class="pc pc4"><img src="guatemala.webp" alt=""><figcaption>Lake Atitlán, dusk</figcaption></figure>
-    </div>
     <div class="layer pitch">
       <p class="lede">See a place, plan your days in it, and track what it costs.</p>
-      <p class="sub">Four places modeled by hand in Blender, with real ticket prices, fares and hotel rates. Scroll to lift the shade.</p>
+      <p class="sub">Four places modeled in Blender, with real ticket prices, fares and hotel rates. Scroll to lift the shade.</p>
       <button class="btn solid" id="start" type="button">Start planning</button>
     </div>
     <h1 class="layer wordmark">Waypoint</h1>
     <p class="layer cue" aria-hidden="true">Scroll</p>
+    <button class="layer skip btn quiet" id="skip" type="button">Skip intro</button>
   </div>
 </section>
 
@@ -55,6 +50,29 @@
 
 <div id="pins" aria-label="Map labels"></div>
 
+<div id="howto" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="sheetBox glass">
+    <h2 id="howTitle">How Waypoint works</h2>
+    <ol>
+      <li><b>Pick a place.</b> Spin the globe or use the arrows, then press Fly in.</li>
+      <li><b>Click a label in the scene.</b> You see how long people spend there and what a ticket costs. Add it to your days.</li>
+      <li><b>Watch the budget.</b> Flights and hotel nights add themselves. The Day plan tab shows every day, and you can add free days.</li>
+      <li><b>Click empty space</b> to close a card and go back to the main view.</li>
+    </ol>
+    <button class="btn solid" type="button" id="howClose">Got it</button>
+  </div>
+</div>
+
+<div id="privacy" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="privTitle">
+  <div class="sheetBox glass">
+    <h2 id="privTitle">Privacy</h2>
+    <p>Waypoint has no accounts and no tracking. Your trip is saved only in this browser, on this device, and is never sent to me.</p>
+    <p>The "Check fares" and "Find hotels" links open KAYAK, which has its own privacy policy. The 3D library and fonts load from jsDelivr and Google Fonts.</p>
+    <p>To delete your trip, press Start over at the bottom of the trip panel.</p>
+    <button class="btn solid" type="button" id="privClose">Close</button>
+  </div>
+</div>
+
 <aside id="card" class="glass chrome" role="dialog" aria-labelledby="card-name" hidden></aside>
 
 <div id="controls" class="chrome" role="group" aria-label="View controls">
@@ -63,6 +81,7 @@
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 9 9l3-1.6L15 9Z" fill="currentColor"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
   </button>
   <button class="round glass" id="zout" type="button" aria-label="Zoom out">&minus;</button>
+  <button class="round glass" id="help" type="button" aria-label="How it works">?</button>
 </div>
 
 <div id="where" class="glass chrome"></div>
@@ -90,39 +109,51 @@
   </button>
   <div class="tripBody">
     <div class="tripHead">
-      <h2>Your trip</h2>
-      <p id="tripMeta" class="muted"></p>
+      <div><h2>Your trip</h2><p id="tripMeta" class="muted"></p></div>
+      <button class="btn quiet tiny" id="wide" type="button" aria-pressed="false">Expand</button>
     </div>
-    <section class="budget" aria-label="Budget">
-      <div class="spent"><span id="spent" class="big">$0</span><label class="of" for="budgetInput">of $<input id="budgetInput" type="number" min="0" step="50" inputmode="numeric"></label></div>
-      <div class="meter" role="meter" id="meter" aria-label="Budget used" aria-valuemin="0"><i id="meterFill"></i><i id="meterStay"></i><i id="meterDo"></i></div>
-      <p id="split" class="split"></p>
-      <p id="budgetNote" class="note"></p>
-      <div class="row">
-        <span>Travelers</span>
-        <div class="stepper">
-          <button type="button" id="travLess" aria-label="Fewer travelers">&minus;</button>
-          <output id="travelers">1</output>
-          <button type="button" id="travMore" aria-label="More travelers">+</button>
+    <div class="tabs" role="tablist" aria-label="Trip sections">
+      <button role="tab" type="button" id="tabBudget" aria-selected="true" aria-controls="paneBudget">Budget</button>
+      <button role="tab" type="button" id="tabPlan" aria-selected="false" aria-controls="panePlan">Day plan <span id="planCount"></span></button>
+    </div>
+    <div class="pane" id="paneBudget" role="tabpanel" aria-labelledby="tabBudget">
+      <section class="budget" aria-label="Budget">
+        <div class="spent"><span id="spent" class="big">$0</span><label class="of" for="budgetInput">of $<input id="budgetInput" type="number" min="0" step="50" inputmode="numeric"></label></div>
+        <div class="meter" role="meter" id="meter" aria-label="Budget used" aria-valuemin="0"><i id="meterFill"></i><i id="meterStay"></i><i id="meterDo"></i></div>
+        <p id="budgetNote" class="note"></p>
+      </section>
+      <section class="costs" id="costs" aria-label="Where the money goes"></section>
+      <section class="setup" aria-label="Trip details">
+        <div class="row"><span>Travelers</span>
+          <div class="stepper">
+            <button type="button" id="travLess" aria-label="Fewer travelers">&minus;</button>
+            <output id="travelers">1</output>
+            <button type="button" id="travMore" aria-label="More travelers">+</button>
+          </div>
         </div>
+        <label class="row"><span>Leaving from</span><select id="home"></select></label>
+        <label class="row"><span>First day</span><input id="startDate" type="date"></label>
+        <label class="row"><span>Fly home at the end</span><input id="roundTrip" type="checkbox" class="switch"></label>
+      </section>
+      <form class="expense" id="expense" autocomplete="off">
+        <p class="label">Add an expense</p>
+        <div class="expRow">
+          <input id="expName" type="text" placeholder="Dinner, metro card, tour" aria-label="Expense name" required>
+          <input id="expAmt" type="number" min="0" step="1" placeholder="$" aria-label="Amount in US dollars" required>
+          <button class="btn solid" type="submit">Add</button>
+        </div>
+        <p class="muted small" id="expCity"></p>
+      </form>
+    </div>
+    <div class="pane" id="panePlan" role="tabpanel" aria-labelledby="tabPlan" hidden>
+      <section class="plan" id="plan" aria-label="Day plan"></section>
+      <div class="exports">
+        <button class="btn quiet" type="button" id="exportCsv">Download spreadsheet</button>
+        <button class="btn quiet" type="button" id="exportPng">Download receipt</button>
       </div>
-    </section>
-    <section class="setup" aria-label="Trip details">
-      <label class="row"><span>Leaving from</span><select id="home"></select></label>
-      <label class="row"><span>First day</span><input id="startDate" type="date"></label>
-      <label class="row"><span>Fly home at the end</span><input id="roundTrip" type="checkbox" class="switch"></label>
-    </section>
-    <section class="plan" id="plan" aria-label="Day plan"></section>
-    <form class="expense" id="expense" autocomplete="off">
-      <p class="label">Add an expense</p>
-      <div class="expRow">
-        <input id="expName" type="text" placeholder="Dinner, metro card, tour" aria-label="Expense name" required>
-        <input id="expAmt" type="number" min="0" step="1" placeholder="$" aria-label="Amount in US dollars" required>
-        <button class="btn solid" type="submit">Add</button>
-      </div>
-      <p class="muted small" id="expCity"></p>
-    </form>
+    </div>
     <p class="muted small fine" id="fine"></p>
+    <p class="muted small footer"><button class="link" type="button" id="privacyOpen">Privacy</button> <button class="link" type="button" id="howOpen">How it works</button> <button class="link" type="button" id="resetTrip">Start over</button></p>
   </div>
 </aside>
 

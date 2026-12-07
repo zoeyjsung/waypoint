@@ -13,7 +13,7 @@
   --display: "Funnel Display", "Helvetica Neue", Arial, sans-serif;
   --sans: "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --panel: 352px;
+  --panel: 400px;
   --space: #06070B; --cabin: #ECEBE6; --len: 8;
 }
 :root[data-theme=dark], :root[data-theme=light] { color-scheme: light; }
@@ -196,6 +196,38 @@ body[data-view="globe"] #where { display: none; }
 #trip { position: fixed; top: 16px; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 16px; width: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
 .tripHandle { display: none; }
 .tripBody { display: flex; flex-direction: column; gap: 16px; padding: 20px; overflow-y: auto; height: 100%; }
+html.wide { --panel: 620px; }
+#trip { transition: width .35s var(--ease); }
+.tripHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+/* two sections: budget and day plan */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--hair); }
+.tabs button { border: 0; background: none; color: var(--glass-ink-2); font: 500 15px/1 var(--sans); min-height: 40px; border-radius: 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--pill-on); color: var(--pill-on-ink); }
+.pane { display: flex; flex-direction: column; gap: 16px; }
+.pane[hidden] { display: none; }
+.budget .big { font-size: 52px; }
+.costs { display: grid; }
+.cost { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
+.cost span small { display: block; font-size: 12px; color: var(--glass-ink-2); }
+.cost b { font: 500 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.addDay { border: 1px dashed var(--glass-ink-2); background: none; color: var(--glass-ink); border-radius: 12px; min-height: 40px; font: 500 14px/1 var(--sans); cursor: pointer; margin-top: 4px; }
+.addDay:hover { background: var(--hair); }
+.exports { display: flex; gap: 8px; flex-wrap: wrap; }
+.exports .btn { flex: 1; }
+.footer { display: flex; gap: 14px; flex-wrap: wrap; margin: 0; }
+.link { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+html.wide .plan .day { break-inside: avoid; }
+
+/* how it works and privacy */
+.sheet { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(6, 7, 11, .45); }
+.sheet[hidden] { display: none; }
+.sheetBox { width: min(480px, 100%); padding: 26px; border-radius: 24px; display: grid; gap: 14px; }
+.sheetBox h2 { margin: 0; font: 500 24px/1.1 var(--display); }
+.sheetBox ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.sheetBox p { margin: 0; font-size: 15px; line-height: 1.5; }
+.sheetBox .btn { justify-self: start; }
+.skip { top: 20px; right: max(4vw, 16px); z-index: 3; opacity: calc(1 - var(--p) * 3); }
 .tripHead h2 { margin: 0; font: 500 22px/1.1 var(--display); letter-spacing: -.01em; }
 .tripHead p { margin: 4px 0 0; font-size: 13px; }
 .budget { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: var(--hair); }
@@ -259,7 +291,8 @@ body[data-glass="dark"] #veil p { color: #F1EEE6; } body[data-glass="dark"] #vei
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 760px) {
-  :root { --panel: 0px; }
+  :root, html.wide { --panel: 0px; }
+  #wide { display: none; }
   #trip { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 68vh; border-radius: 22px; }
   #trip:not(.openSheet) .tripBody { display: none; }
   .tripHandle { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: none; padding: 14px 18px; font-weight: 500; min-height: 52px; }
@@ -281,3 +314,8 @@ body[data-glass="dark"] #veil p { color: #F1EEE6; } body[data-glass="dark"] #vei
   body.cardOpen #strip { display: none !important; }
   .pitch { top: 3vh; }
 }
+html.wide .plan { columns: 2; column-gap: 22px; } html.wide .plan > * { break-inside: avoid; }
+.setup select, .setup input[type=date] { color: var(--glass-ink); }
+.setup select option, .setup select optgroup { color: #16171A; background: #F4F2EC; }
+.exports .btn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) { .tripHead h2 { display: none; } }

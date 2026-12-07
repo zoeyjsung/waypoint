@@ -15,6 +15,8 @@ const DATA = await res.json();
 const cities = DATA.cities;
 const cityById = (id) => cities.find((c) => c.id === id);
 const landmark = (c, id) => c.landmarks.find((l) => l.id === id);
+const origins = DATA.origins || [];   // places you can leave from that have no scene (yet)
+const placeById = (id) => cityById(id) || origins.find((o) => o.id === id);
 const flightBetween = (a, b) => DATA.flights.find((f) => f.between.includes(a) && f.between.includes(b) && a !== b);
 
 // ---------- 2. the trip, saved in this browser ----------
@@ -23,12 +25,16 @@ const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); };
 const nice = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 function freshTrip() {
-  return { budget: DATA.defaultBudgetUSD, travelers: 1, items: [], home: "new-york", start: addDays(isoDay(new Date()), 45), roundTrip: true, skip: [] };
+  return { budget: DATA.defaultBudgetUSD, travelers: 1, items: [], home: "new-york", start: addDays(isoDay(new Date()), 45), roundTrip: true, skip: [], extra: {} };
 }
 function loadTrip() {
   try {
     const t = JSON.parse(localStorage.getItem(KEY));
-    if (t && Array.isArray(t.items)) return { ...freshTrip(), ...t };
+    if (t && Array.isArray(t.items)) {
+      const out = { ...freshTrip(), ...t };
+      if (!placeById(out.home)) out.home = "new-york";
+      return out;
+    }
   } catch (e) {}
   return freshTrip();
 }
@@ -63,7 +69,7 @@ function buildPlan() {
   const legs = [];
   const leg = (a, b) => {
     const f = flightBetween(a, b); if (!f) return null;
-    const key = `flight:${a}>${b}`, A = cityById(a), B = cityById(b);
+    const key = `flight:${a}>${b}`, A = placeById(a), B = placeById(b);
     const L = { kind: "flight", key, a: A, b: B, f, date, skipped: skipped(key) };
     const lv = DATA.live?.endpoint ? live.get("flights?" + new URLSearchParams({ from: A.airport, to: B.airport, date, adults: trip.travelers })) : null;
     if (!lv) askLive("flights", { from: A.airport, to: B.airport, date, adults: trip.travelers });
@@ -89,6 +95,8 @@ function buildPlan() {
       }
       day.items.push(it);
     }
+    // free days you added yourself
+    for (let k = 0; k < (trip.extra[cid] || 0); k++) { newDay(); day.extra = true; }
     if (cid !== trip.home) {
       const nights = block.days.length, key = `stay:${cid}`, checkin = block.days[0].date, checkout = addDays(checkin, nights);
       const lv = DATA.live?.endpoint ? live.get("hotels?" + new URLSearchParams({ q: c.stay.search.replace(/-/g, " "), checkin, checkout, adults: trip.travelers })) : null;
@@ -102,10 +110,13 @@ function buildPlan() {
   }
   let home = null;
   if (trip.roundTrip && order.length && prev !== trip.home) home = leg(prev, trip.home);
-  const things = trip.items.reduce((s, it) => s + (it.type === "landmark" ? it.usdEach * trip.travelers : it.usd), 0);
+  const tickets = trip.items.reduce((s, it) => s + (it.type === "landmark" ? it.usdEach * trip.travelers : 0), 0);
+  const extras = trip.items.reduce((s, it) => s + (it.type === "expense" ? it.usd : 0), 0);
+  const things = tickets + extras;
   const flights = legs.reduce((s, l) => s + l.cost, 0);
   const stays = blocks.reduce((s, b) => s + (b.stay?.cost || 0), 0);
-  return { blocks, legs, home, things, flights, stays, total: things + flights + stays, days: dayNo, order };
+  const nights = blocks.reduce((s, b) => s + (b.stay && !b.stay.skipped ? b.stay.nights : 0), 0);
+  return { blocks, legs, home, tickets, extras, things, flights, stays, nights, total: things + flights + stays, days: dayNo, order };
 }
 const total = () => buildPlan().total;
 
@@ -142,7 +153,15 @@ function renderTrip() {
   $("#budgetNote").textContent = isOver
     ? `Over budget by ${usd(over)}. Remove something, drop a night, or raise the budget.`
     : spent === 0 ? `${usd(budget)} for flights, hotels and things to do.` : `${usd(budget - spent)} left.`;
-  $("#split").innerHTML = `<span><i class="k f"></i>Flights ${usd(P.flights)}</span><span><i class="k s"></i>Stays ${usd(P.stays)}</span><span><i class="k d"></i>Things to do ${usd(P.things)}</span>`;
+  const nLegs = P.legs.filter((l) => !l.skipped).length;
+  $("#costs").innerHTML = [
+    ["f", "Flights", nLegs ? `${nLegs} ${nLegs === 1 ? "flight" : "flights"}` : "None yet", P.flights],
+    ["s", "Hotels", P.nights ? `${P.nights} ${P.nights === 1 ? "night" : "nights"}, ${rooms()} ${rooms() === 1 ? "room" : "rooms"}` : "None yet", P.stays],
+    ["d", "Tickets", `${trip.items.filter((i) => i.type === "landmark").length} places`, P.tickets],
+    ["d", "Your expenses", `${trip.items.filter((i) => i.type === "expense").length} added`, P.extras],
+  ].map(([k, name, sub, n]) => `<div class="cost"><i class="k ${k}"></i><span>${name}<small>${sub}</small></span><b>${usd(n)}</b></div>`).join("");
+  $("#planCount").textContent = P.days ? `(${P.days})` : "";
+  $("#exportCsv").disabled = $("#exportPng").disabled = !P.order.length;
   $("#handleSum").textContent = `${usd(spent)} of ${usd(budget)}`;
   $("#travelers").textContent = trip.travelers;
   if (document.activeElement !== $("#home")) $("#home").value = trip.home;
@@ -152,6 +171,7 @@ function renderTrip() {
   $("#plan").innerHTML = P.blocks.length ? P.blocks.map((b) => {
     const c = b.city;
     return (b.flight ? legRow(b.flight) : "") + (b.stay ? stayRow(b.stay) : "") + b.days.map((d) => {
+      if (d.extra && !d.items.length) return `<div class="day"><h3>Day ${d.n}, ${esc(c.name)}<span>${nice(d.date)}</span></h3><div class="item"><span class="n">Free day<small>Nothing planned. Wander, rest, or take a day trip.</small></span><span class="c"></span><button class="rm" type="button" data-dayrm="${esc(c.id)}" aria-label="Remove this day">&times;</button></div></div>`;
       const seen = new Set();
       return `<div class="day"><h3>Day ${d.n}, ${esc(c.name)}<span>${nice(d.date)}${d.hours ? `, ${hrs(Math.min(d.hours, DATA.hoursPerDay))}` : ""}</span></h3>${d.items.map((it) => {
         const lm = it.type === "landmark" ? landmark(c, it.id) : null;
@@ -160,14 +180,14 @@ function renderTrip() {
         const sub = lm ? hrs(it.hours) : "Expense";
         const cost = it.type === "landmark" ? it.usdEach * trip.travelers : it.usd;
         return row(lm ? "go" : "", esc(name), esc(sub), cost ? usd(cost) : "Free", it.key, `<button class="rm" type="button" data-rm="${esc(it.key)}" aria-label="Remove ${esc(name)}">&times;</button>`);
-      }).join("") || `<p class="free">Free day. Click a landmark to fill it.</p>`}</div>`;
-    }).join("");
+      }).join("") || `<p class="free">Nothing here yet. Click a landmark to fill it.</p>`}</div>`;
+    }).join("") + `<button class="addDay" type="button" data-dayadd="${esc(c.id)}">+ Add a day in ${esc(c.name)}</button>`;
   }).join("") + (P.home ? legRow(P.home) : "")
     : `<p class="empty">Pick a city on the globe, then click a landmark to add it here. Flights and hotel nights fill in as you go.</p>`;
 
   const ec = cur || cityById(trip.items.at(-1)?.city) || cities[0];
   $("#expCity").textContent = `Goes under ${ec.name}. Amount in US dollars, for the whole group.`;
-  $("#fine").innerHTML = `Ticket prices checked November 2026, per person. Fares are the lowest one-way prices public fare pages showed on ${esc(nice(DATA.flightsCheckedOn))}; hotel rates are typical 3-star nights. Both change daily, so use the links for real prices.${DATA.live?.endpoint ? "" : ""}`;
+  $("#fine").innerHTML = `Ticket prices checked November 2026, per person. Fares are the lowest one-way prices public fare pages showed ${esc(DATA.flightsChecked)}; hotel rates are typical 3-star nights. Both change daily, so use the links for real prices.${DATA.live?.endpoint ? "" : ""}`;
   refreshPins();
   if (openLm) renderCard();
   if (view === "globe") renderGlobeUI();
@@ -178,6 +198,10 @@ $("#plan").addEventListener("click", (e) => {
   if (e.target.closest("a")) return;
   const rm = e.target.closest("[data-rm]");
   if (rm) { trip.items = trip.items.filter((i) => i.key !== rm.dataset.rm); saveTrip(); renderTrip(); return; }
+  const da = e.target.closest("[data-dayadd]");
+  if (da) { trip.extra[da.dataset.dayadd] = (trip.extra[da.dataset.dayadd] || 0) + 1; saveTrip(); renderTrip(); return; }
+  const dr = e.target.closest("[data-dayrm]");
+  if (dr) { trip.extra[dr.dataset.dayrm] = Math.max(0, (trip.extra[dr.dataset.dayrm] || 0) - 1); saveTrip(); renderTrip(); return; }
   const sk = e.target.closest("[data-skip]");
   if (sk) { trip.skip.push(sk.dataset.skip); saveTrip(); renderTrip(); return; }
   const un = e.target.closest("[data-unskip]");
@@ -193,7 +217,8 @@ $("#plan").addEventListener("click", (e) => {
 $("#budgetInput").addEventListener("input", (e) => { trip.budget = Math.max(0, +e.target.value || 0); saveTrip(); renderTrip(); });
 $("#travLess").addEventListener("click", () => { trip.travelers = Math.max(1, trip.travelers - 1); saveTrip(); renderTrip(); });
 $("#travMore").addEventListener("click", () => { trip.travelers = Math.min(12, trip.travelers + 1); saveTrip(); renderTrip(); });
-$("#home").innerHTML = cities.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.airport)})</option>`).join("");
+$("#home").innerHTML = `<optgroup label="Places in Waypoint">${cities.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.airport)})</option>`).join("")}</optgroup>`
+  + (origins.length ? `<optgroup label="Other cities">${origins.map((o) => `<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.airport)})</option>`).join("")}</optgroup>` : "");
 $("#home").addEventListener("change", (e) => { trip.home = e.target.value; saveTrip(); renderTrip(); });
 $("#startDate").addEventListener("change", (e) => { if (e.target.value) { trip.start = e.target.value; saveTrip(); renderTrip(); } });
 $("#roundTrip").addEventListener("change", (e) => { trip.roundTrip = e.target.checked; saveTrip(); renderTrip(); });
@@ -206,6 +231,100 @@ $("#expense").addEventListener("submit", (e) => {
   $("#expName").value = ""; $("#expAmt").value = "";
   saveTrip(); renderTrip();
 });
+// two sections in the panel: the budget, and the day plan
+function showTab(which) {
+  const plan = which === "plan";
+  $("#tabBudget").setAttribute("aria-selected", String(!plan)); $("#tabPlan").setAttribute("aria-selected", String(plan));
+  $("#paneBudget").hidden = plan; $("#panePlan").hidden = !plan;
+}
+$("#tabBudget").addEventListener("click", () => showTab("budget"));
+$("#tabPlan").addEventListener("click", () => showTab("plan"));
+$("#wide").addEventListener("click", () => {
+  const on = document.documentElement.classList.toggle("wide");
+  $("#wide").setAttribute("aria-pressed", String(on)); $("#wide").textContent = on ? "Shrink" : "Expand";
+  viewer?.setPanel(view === "intro" ? 0 : panelWidth());
+});
+
+// ---------- export: a spreadsheet (CSV) and a receipt picture (PNG) ----------
+function planRows() {
+  const P = buildPlan(), rows = [];
+  const legLine = (L) => !L.skipped && rows.push({ day: "", date: L.date, city: L.b.name, item: `Flight ${L.a.airport} to ${L.b.airport}`, hours: "", usd: L.cost });
+  for (const b of P.blocks) {
+    if (b.flight) legLine(b.flight);
+    if (b.stay && !b.stay.skipped) rows.push({ day: "", date: b.stay.checkin, city: b.city.name, item: `Hotel, ${b.stay.nights} ${b.stay.nights === 1 ? "night" : "nights"}`, hours: "", usd: b.stay.cost });
+    for (const d of b.days) {
+      const seen = new Set();
+      if (!d.items.length) rows.push({ day: d.n, date: d.date, city: b.city.name, item: "Free day", hours: "", usd: 0 });
+      for (const it of d.items) {
+        const first = !seen.has(it.key); seen.add(it.key);
+        const lm = it.type === "landmark" ? landmark(b.city, it.id) : null;
+        rows.push({ day: d.n, date: d.date, city: b.city.name, item: lm ? lm.name : it.name, hours: lm && first ? it.hours : "",
+          usd: first ? (lm ? it.usdEach * trip.travelers : it.usd) : 0 });
+      }
+    }
+  }
+  if (P.home) legLine(P.home);
+  return { P, rows };
+}
+function download(name, blob) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("#exportCsv").addEventListener("click", () => {
+  const { P, rows } = planRows();
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [["Day", "Date", "Place", "What", "Hours", "Cost (USD)"].map(q).join(",")]
+    .concat(rows.map((r) => [r.day, r.date, r.city, r.item, r.hours, Math.round(r.usd)].map(q).join(",")));
+  lines.push("", [q("Total"), "", "", "", "", Math.round(P.total)].join(","), [q("Budget"), "", "", "", "", trip.budget].join(","));
+  download("waypoint-trip.csv", new Blob([lines.join("\n")], { type: "text/csv" }));
+});
+$("#exportPng").addEventListener("click", async () => {
+  const { P, rows } = planRows();
+  await document.fonts.ready;
+  const W = 720, pad = 48, lh = 34, H = pad * 2 + 170 + rows.length * lh + 150;
+  const cv = document.createElement("canvas"); cv.width = W * 2; cv.height = H * 2;
+  const g = cv.getContext("2d"); g.scale(2, 2);
+  g.fillStyle = "#F4F2EC"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#16171A"; g.font = "600 40px 'Funnel Display', sans-serif"; g.fillText("Waypoint", pad, pad + 34);
+  g.font = "400 16px 'Funnel Sans', sans-serif"; g.fillStyle = "#55565C";
+  g.fillText(`${nice(trip.start)} to ${nice(addDays(trip.start, Math.max(0, P.days - 1)))}, ${trip.travelers} ${trip.travelers === 1 ? "traveler" : "travelers"}, from ${placeById(trip.home).name}`, pad, pad + 70);
+  let y = pad + 130;
+  const dash = () => { g.strokeStyle = "#B9B7B0"; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(pad, y - 22); g.lineTo(W - pad, y - 22); g.stroke(); g.setLineDash([]); };
+  dash();
+  g.font = "400 16px 'Funnel Sans', sans-serif";
+  for (const r of rows) {
+    g.fillStyle = "#8A8B90"; g.fillText(r.day ? `Day ${r.day}` : nice(r.date).replace(/^\w+, /, ""), pad, y);
+    g.fillStyle = "#16171A";
+    let t = r.item; while (g.measureText(t).width > 400 && t.length > 4) t = t.slice(0, -2);
+    g.fillText(t === r.item ? t : t + "…", pad + 96, y);
+    const v = r.usd ? usd(r.usd) : (r.item === "Free day" ? "" : "Free");
+    g.textAlign = "right"; g.fillText(v, W - pad, y); g.textAlign = "left";
+    y += lh;
+  }
+  y += 18; dash();
+  g.font = "600 22px 'Funnel Display', sans-serif"; g.fillStyle = "#16171A";
+  g.fillText("Total", pad, y + 8); g.textAlign = "right"; g.fillText(usd(P.total), W - pad, y + 8); g.textAlign = "left";
+  g.font = "400 16px 'Funnel Sans', sans-serif"; g.fillStyle = P.total > trip.budget ? "#DE4527" : "#55565C";
+  g.fillText(P.total > trip.budget ? `Over a ${usd(trip.budget)} budget by ${usd(P.total - trip.budget)}` : `Under a ${usd(trip.budget)} budget by ${usd(trip.budget - P.total)}`, pad, y + 40);
+  g.fillStyle = "#8A8B90"; g.font = "400 13px 'Funnel Sans', sans-serif";
+  g.fillText(`Fares and hotel rates are estimates checked ${DATA.flightsChecked}.`, pad, y + 72);
+  cv.toBlob((b) => download("waypoint-receipt.png", b), "image/png");
+});
+
+// ---------- how it works, privacy, start over ----------
+function openSheet(id) { $(id).hidden = false; $(id).querySelector("button.solid").focus(); }
+function closeSheet(id) { $(id).hidden = true; }
+$("#help").addEventListener("click", () => openSheet("#howto"));
+$("#howOpen").addEventListener("click", () => openSheet("#howto"));
+$("#howClose").addEventListener("click", () => { closeSheet("#howto"); try { localStorage.setItem("waypoint-howto", "1"); } catch (e) {} });
+$("#privacyOpen").addEventListener("click", () => openSheet("#privacy"));
+$("#privClose").addEventListener("click", () => closeSheet("#privacy"));
+for (const id of ["#howto", "#privacy"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) closeSheet(id); });
+$("#resetTrip").addEventListener("click", () => {
+  if (!confirm("Clear your whole trip? This can't be undone.")) return;
+  trip = freshTrip(); saveTrip(); renderTrip();
+});
+
 $("#tripHandle").addEventListener("click", () => {
   const open = $("#trip").classList.toggle("openSheet");
   $("#tripHandle").setAttribute("aria-expanded", open ? "true" : "false");
@@ -222,7 +341,12 @@ function openCard(lm) {
   viewer.focusLandmark(lm);
   refreshPins();
 }
-function closeCard() { openLm = null; $("#card").hidden = true; document.body.classList.remove("cardOpen"); refreshPins(); }
+function closeCard(backToMain = false) {
+  const was = openLm;
+  openLm = null; $("#card").hidden = true; document.body.classList.remove("cardOpen"); refreshPins();
+  // closing by hand (x, Escape, clicking empty space) brings the camera back to the city's main view
+  if (backToMain && was && view === "city" && !busy) viewer.resetView();
+}
 function renderCard() {
   const lm = openLm, c = cur, added = findItem(c.id, lm.id);
   const eachUSD = lm.price * c.usdPerUnit;
@@ -260,7 +384,7 @@ $("#card").addEventListener("click", (e) => {
   const id = e.target.closest("button")?.id;
   if (!id || !openLm) return;
   const lm = openLm, c = cur;
-  if (id === "cardClose") return closeCard();
+  if (id === "cardClose") return closeCard(true);
   if (id === "hLess") cardHours = Math.max(0.5, cardHours - 0.5);
   if (id === "hMore") cardHours = Math.min(24, cardHours + 0.5);
   if (id === "cardAdd") trip.items.push({ key: c.id + ":" + lm.id, type: "landmark", city: c.id, id: lm.id, hours: cardHours, usdEach: lm.price * c.usdPerUnit });
@@ -269,7 +393,22 @@ $("#card").addEventListener("click", (e) => {
   if (id === "hLess" || id === "hMore") { renderCard(); return; }
   saveTrip(); renderTrip();
 });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && openLm) closeCard(); });
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!$("#howto").hidden) return closeSheet("#howto");
+  if (!$("#privacy").hidden) return closeSheet("#privacy");
+  if (openLm) closeCard(true);
+});
+// a click on empty space in the scene (not a drag to orbit) closes the card
+{
+  let down = null;
+  $("#stage").addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  $("#stage").addEventListener("pointerup", (e) => {
+    if (!down || !openLm) return;
+    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) closeCard(true);
+    down = null;
+  });
+}
 
 // ---------- 6. pins (HTML labels that follow 3D points) ----------
 let pins = [], pinsOn = false;
@@ -319,7 +458,7 @@ $("#pins").addEventListener("click", (e) => {
 let sel = null, stripLeg = null;
 function origin() {
   const order = [...new Set(trip.items.map((i) => i.city))];
-  return cityById(order.at(-1)) || cityById(trip.home);
+  return cityById(order.at(-1)) || placeById(trip.home);
 }
 function renderGlobeUI() {
   const c = sel || cities[0];
@@ -399,7 +538,10 @@ async function veil(text, small) {
 function unveil() { $("#veil").classList.remove("on"); }
 function setHash(h) { if (location.hash.slice(1) !== h) { ignoreHash = true; location.hash = h; } }
 let ignoreHash = false;
-function panelWidth() { return innerWidth > 760 ? 352 + 16 : 0; }
+function panelWidth() {
+  if (innerWidth <= 760) return 0;
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--panel")) + 16;
+}
 
 function startApp() {
   if (view !== "intro" || !viewer) return;
@@ -413,6 +555,8 @@ function startApp() {
   sel = origin(); viewer.highlight(sel.id);
   renderChrome(); buildPins(); renderTrip(); pinsOn = true;
   viewer.flyGlobe(sel.lat, sel.lon, GLOBE_DIST, 1.6);
+  let seen = false; try { seen = !!localStorage.getItem("waypoint-howto"); } catch (e) {}
+  if (!seen) setTimeout(() => openSheet("#howto"), 900);
   if (!location.hash) setHash("globe");
 }
 
@@ -486,6 +630,7 @@ function onScroll() {
   if (p >= 0.995) startApp();
 }
 addEventListener("scroll", onScroll, { passive: true });
+$("#skip").addEventListener("click", () => startApp());
 $("#start").addEventListener("click", () => {
   if (reduceMotion) return startApp();
   const p0 = introProgress(), t0 = performance.now();

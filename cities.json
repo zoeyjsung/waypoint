@@ -747,13 +747,13 @@
     "camera": {
      "position": [
       -30.0,
-      22.0,
-      300.0
+      32.0,
+      390.0
      ],
      "target": [
-      -127.0,
-      106.0,
-      -494.0
+      -120.0,
+      132.0,
+      -480.0
      ],
      "hfov": 69.4
     },
@@ -923,7 +923,8 @@
    "time": "14h 30m",
    "stops": "Nonstop",
    "source": "https://www.expedia.com/lp/flights/jfk/nrt/new-york-to-tokyo",
-   "note": "Lowest one-way fare Expedia showed JFK to Narita in the past 7 days"
+   "note": "Lowest one-way fare Expedia showed JFK to Narita in the past 7 days",
+   "checkedOn": "2026-11-30"
   },
   {
    "between": [
@@ -934,7 +935,8 @@
    "time": "7h 11m",
    "stops": "Nonstop",
    "source": "https://expedia.com/lp/flights/jfk/mad/new-york-to-madrid",
-   "note": "Lowest one-way fare Expedia showed in the past 7 days; nonstop time from KAYAK"
+   "note": "Lowest one-way fare Expedia showed in the past 7 days; nonstop time from KAYAK",
+   "checkedOn": "2026-11-30"
   },
   {
    "between": [
@@ -945,7 +947,8 @@
    "time": "4h 54m",
    "stops": "Nonstop",
    "source": "https://www.kayak.com/flight-routes/New-York-John-F-Kennedy-Intl-JFK/Ciudad-de-Guatemala-La-Aurora-GUA",
-   "note": "Cheapest JFK to Guatemala City fare on KAYAK; the lake is about 3 hours from the airport"
+   "note": "Cheapest JFK to Guatemala City fare on KAYAK; the lake is about 3 hours from the airport",
+   "checkedOn": "2026-11-30"
   },
   {
    "between": [
@@ -956,7 +959,8 @@
    "time": "14h 00m",
    "stops": "Nonstop",
    "source": "https://www.kayak.com/flight-routes/Madrid-Barajas-MAD/Tokyo-TYO",
-   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Madrid to Tokyo)"
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Madrid to Tokyo)",
+   "checkedOn": "2026-11-30"
   },
   {
    "between": [
@@ -967,7 +971,8 @@
    "time": "11h 15m",
    "stops": "Nonstop",
    "source": "https://www.kayak.com/flight-routes/Madrid-Barajas-MAD/Guatemala-City-La-Aurora-GUA",
-   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours"
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours",
+   "checkedOn": "2026-11-30"
   },
   {
    "between": [
@@ -978,7 +983,123 @@
    "time": "about 18h",
    "stops": "1 stop or more",
    "source": "https://www.kayak.com/flight-routes/Guatemala-City-La-Aurora-GUA/Tokyo-TYO",
-   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Guatemala City to Tokyo). No nonstop; time is an estimate"
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours (Guatemala City to Tokyo). No nonstop; time is an estimate",
+   "checkedOn": "2026-11-30"
+  },
+  {
+   "between": [
+    "seoul",
+    "new-york"
+   ],
+   "fareUSD": 398,
+   "time": "14h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/Seoul-SEL/New-York-USNY",
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours; nonstop time from Expedia",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "tokyo"
+   ],
+   "fareUSD": 88,
+   "time": "2h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/Seoul-SEL/Tokyo-TYO",
+   "note": "Cheapest one-way fare KAYAK users found in the last 72 hours",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "madrid"
+   ],
+   "fareUSD": 288,
+   "time": "15h 10m",
+   "stops": "Nonstop",
+   "source": "https://expedia.com/es/lp/vuelos/icn/mad/seul-a-aeropuerto-de-madrid-adolfo-suarez-madrid-barajas",
+   "note": "Lowest one-way fare Expedia showed; average nonstop time from Skyscanner",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "guatemala"
+   ],
+   "fareUSD": 884,
+   "time": "about 22h",
+   "stops": "1 stop or more",
+   "source": "https://www.expedia.com/cn/lp/flights/gua/sel/guatemala-city-to-seoul",
+   "note": "Lowest one-way fare Expedia showed in the past 7 days (Guatemala City to Seoul). No nonstop; time is an estimate",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "new-york"
+   ],
+   "fareUSD": 333,
+   "time": "8h 24m",
+   "stops": "Nonstop from CDG",
+   "source": "https://www.kayak.com/flight-routes/Paris-Orly-ORY/New-York-John-F-Kennedy-Intl-JFK",
+   "note": "Lowest one-way fare KAYAK found in the last 3 days (from Orly, with stops); nonstop time is KAYAK's CDG average",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "tokyo"
+   ],
+   "fareUSD": 438,
+   "time": "13h 30m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/179898/8900/paris-to-narita",
+   "note": "Lowest fare Expedia showed for Paris to Tokyo; flight time from momondo",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "madrid"
+   ],
+   "fareUSD": 60,
+   "time": "2h 10m",
+   "stops": "Nonstop",
+   "source": "https://www.kayak.com/flight-routes/Paris-PAR/Madrid-Barajas-MAD",
+   "note": "Cheapest one-way fare on KAYAK; nonstop time is KAYAK's CDG to Madrid average",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "guatemala"
+   ],
+   "fareUSD": 420,
+   "time": "about 16h",
+   "stops": "1 stop or more",
+   "source": "https://www.kayak.com/flight-routes/Guatemala-City-La-Aurora-GUA/Paris-Charles-de-Gaulle-CDG",
+   "note": "Lowest one-way fare KAYAK found in the last 3 days (Guatemala City to Paris). No nonstop; time is an estimate",
+   "checkedOn": "2026-12-07"
   }
- ]
+ ],
+ "origins": [
+  {
+   "id": "seoul",
+   "name": "Seoul",
+   "country": "South Korea",
+   "airport": "ICN",
+   "lat": 37.57,
+   "lon": 126.98
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "country": "France",
+   "airport": "CDG",
+   "lat": 48.86,
+   "lon": 2.35
+  }
+ ],
+ "flightsChecked": "Nov 30 to Dec 7, 2026"
 }
