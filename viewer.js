@@ -240,14 +240,14 @@ export async function createViewer(stage, data, hooks = {}) {
       for (const m of [].concat(o.material)) {
         const n = m.name || "";
         if (m.userData?.win) { try { patchWindows(m, JSON.parse(m.userData.win)); } catch (e) {} }
-        if (/fuji|cloud|moon|star|pink sun|plume|ridge|fuego|acatenango|aurora|esja|pale sun|contrail|plane$|mist/i.test(n)) m.fog = false;
+        if (/fuji|cloud|moon|star|pink sun|plume|ridge|fuego|acatenango|aurora|esja|pale sun|contrail|plane$|mist|crescent|peach clouds|alps/i.test(n)) m.fog = false;
         if (/aurora|mist/i.test(n)) {   // glowing curtains and pond mist: unlit, and they add light instead of covering what is behind them
           const glow = new THREE.MeshBasicMaterial({ color: m.emissive.clone().multiplyScalar(m.emissiveIntensity), transparent: true,
             depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, name: n });
           glow.userData.base = glow.color.clone(); glow.userData.phase = aurora.length * 1.7;
           aurora.push(glow); o.material = glow; continue;
         }
-        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan|faxafloi|waikiki water|huangpu water/i.test(n)) {
+        if (/^(tokyo )?water$/i.test(n) || /manzanares|lake atitlan|faxafloi|waikiki water|huangpu water|saone water/i.test(n)) {
           water = o; m.roughness = Math.max(m.roughness, 0.42); m.metalness = 0;
           if ("specularIntensity" in m) m.specularIntensity = 0.12;
         }
@@ -265,7 +265,7 @@ export async function createViewer(stage, data, hooks = {}) {
       });
       mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.12; scene.add(mirror);
       const wm = [].concat(water.material)[0];
-      wm.transparent = true; wm.opacity = 0.62; wm.depthWrite = false; water.renderOrder = 1;
+      wm.transparent = true; wm.opacity = sc.waterOpacity ?? 0.62; wm.depthWrite = false; water.renderOrder = 1;
     }
     let mixer = null;
     if (gltf.animations?.length) {

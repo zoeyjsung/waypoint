@@ -2053,6 +2053,262 @@
      "viewDistance": 90
     }
    ]
+  },
+  {
+   "id": "lyon",
+   "name": "Lyon",
+   "localName": "Lyon",
+   "country": "France",
+   "lat": 45.76,
+   "lon": 4.83,
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "usdPerUnit": 1.1,
+   "hour": "Dusk",
+   "glass": "light",
+   "poster": "lyon.webp",
+   "airport": "LYS",
+   "stay": {
+    "nightlyUSD": 152,
+    "what": "3-star hotel, average weeknight on Skyscanner (€139)",
+    "source": "https://www.skyscanner.ie/hotels/france/lyon-hotels/three-star/ci-27544221/sr-3",
+    "search": "Lyon,France"
+   },
+   "scene": {
+    "model": "lyon.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#F9CDA6"
+     ],
+     [
+      0.1,
+      "#F4B496"
+     ],
+     [
+      0.25,
+      "#E79E9C"
+     ],
+     [
+      0.5,
+      "#B08DB8"
+     ],
+     [
+      0.8,
+      "#6E6AA6"
+     ],
+     [
+      1.0,
+      "#55558E"
+     ]
+    ],
+    "fog": {
+     "color": "#E8AFA2",
+     "density": 0.00045
+    },
+    "lights": [
+     {
+      "color": "#FFB38A",
+      "intensity": 1.8,
+      "from": [
+       -0.8,
+       0.35,
+       -0.3
+      ]
+     },
+     {
+      "color": "#A3A0E8",
+      "intensity": 1.1,
+      "from": [
+       0.6,
+       0.6,
+       0.6
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#F0BBAE",
+     "ground": "#4E4A6E",
+     "intensity": 0.85
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.45,
+     "radius": 0.5,
+     "threshold": 0.9
+    },
+    "camera": {
+     "position": [
+      560.0,
+      105.0,
+      600.0
+     ],
+     "target": [
+      -320.0,
+      55.0,
+      -220.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "mirror": 3000,
+    "orbit": {
+     "zoomOut": 2.0,
+     "up": 0.7
+    },
+    "waterOpacity": 0.9
+   },
+   "landmarks": [
+    {
+     "id": "fourviere",
+     "name": "Notre-Dame de Fourvière",
+     "localName": "Basilique de Fourvière",
+     "kind": "Basilica",
+     "about": "The white basilica on top of Fourvière hill, with four octagonal towers and a gilded Virgin on the old chapel next door. The esplanade out front has the best view over the city.",
+     "pin": [
+      -400,
+      185,
+      -150
+     ],
+     "lookY": 150,
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free. The F2 funicular up from Vieux Lyon takes a €2.10 TCL ticket. Open 7:00 to 20:00",
+     "viewDistance": 220,
+     "source": "https://www.fourviere.org/en/visit"
+    },
+    {
+     "id": "vieux-lyon",
+     "name": "Vieux Lyon and the traboules",
+     "localName": "Vieux Lyon",
+     "kind": "Old town",
+     "about": "Renaissance houses packed along the Saône below the hill. Traboules are covered passages that cut through the buildings from one street to the next.",
+     "pin": [
+      -85,
+      34,
+      450
+     ],
+     "hours": 2.0,
+     "price": 0,
+     "priceNote": "Free to walk",
+     "viewDistance": 140
+    },
+    {
+     "id": "saint-jean",
+     "name": "Cathédrale Saint-Jean",
+     "localName": "Primatiale Saint-Jean",
+     "kind": "Cathedral",
+     "about": "Lyon's Gothic cathedral at the foot of the funicular, with its two square towers facing the river. Inside there's a 14th-century astronomical clock.",
+     "pin": [
+      -98,
+      50,
+      160
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 130
+    },
+    {
+     "id": "theatre",
+     "name": "Roman Theatre",
+     "localName": "Théâtre gallo-romain",
+     "kind": "Ruins",
+     "about": "A Roman theatre cut into the side of Fourvière, a short walk down from the basilica. It still hosts concerts in summer.",
+     "pin": [
+      -250,
+      74,
+      160
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free when there's no show",
+     "viewDistance": 150
+    },
+    {
+     "id": "bellecour",
+     "name": "Place Bellecour",
+     "localName": "Place Bellecour",
+     "kind": "Square",
+     "about": "One of the biggest open squares in Europe, paved in pink gravel, with Louis XIV on horseback in the middle and Fourvière straight ahead.",
+     "pin": [
+      280,
+      26,
+      250
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 160
+    },
+    {
+     "id": "beaux-arts",
+     "name": "Musée des Beaux-Arts",
+     "localName": "Musée des Beaux-Arts",
+     "kind": "Museum",
+     "about": "A former abbey on Place des Terreaux holding 5,000 years of art, from Egypt to Matisse and Picasso, with a quiet sculpture garden in the cloister.",
+     "pin": [
+      330,
+      26,
+      -1010
+     ],
+     "hours": 2.5,
+     "price": 8,
+     "priceNote": "€8 for the collections. Closed Tuesdays, 10:00 to 18:00",
+     "viewDistance": 160,
+     "source": "https://www.lyon.fr/lieu/musees/musee-des-beaux-arts-de-lyon"
+    },
+    {
+     "id": "confluences",
+     "name": "Musée des Confluences",
+     "localName": "Musée des Confluences",
+     "kind": "Museum",
+     "about": "The steel and glass cloud at the tip of the Presqu'île, where the Saône meets the Rhône. Natural history and world cultures inside.",
+     "pin": [
+      340,
+      52,
+      1385
+     ],
+     "lookY": 30,
+     "hours": 2.5,
+     "price": 12,
+     "priceNote": "€12 full price. Tuesday to Sunday, 10:30 to 18:30",
+     "viewDistance": 340,
+     "source": "https://www.lyon.fr/lieu/musees/musee-des-confluences"
+    },
+    {
+     "id": "halles",
+     "name": "Halles Paul Bocuse",
+     "localName": "Les Halles de Lyon",
+     "kind": "Food hall",
+     "about": "Lyon's covered market near Part-Dieu, with cheese, charcuterie, oysters and small counters where you can sit and eat.",
+     "pin": [
+      1300,
+      22,
+      190
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free to enter",
+     "viewDistance": 180
+    },
+    {
+     "id": "tete-dor",
+     "name": "Parc de la Tête d'Or",
+     "localName": "Parc de la Tête d'Or",
+     "kind": "Park",
+     "about": "A huge park with a lake, rose gardens, big glasshouses and a free zoo, on the far bank of the Rhône.",
+     "pin": [
+      1750,
+      16,
+      -1900
+     ],
+     "hours": 2.0,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 420
+    }
+   ]
   }
  ],
  "flightsCheckedOn": "2026-11-30",
@@ -2491,6 +2747,114 @@
    "stops": "1 stop",
    "source": "https://www.expedia.com/cn/lp/flights/hnl/pvg/honolulu-to-shanghai",
    "note": "Lowest one-way fare Expedia showed Honolulu to Pudong",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "new-york",
+    "lyon"
+   ],
+   "fareUSD": 284,
+   "time": "10h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/jfk/lys/new-york-to-lyon",
+   "note": "Lowest one-way fare Expedia showed JFK to Lyon",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "tokyo",
+    "lyon"
+   ],
+   "fareUSD": 499,
+   "time": "17h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/nrt/lys/tokyo-to-lyon",
+   "note": "Lowest one-way fare Expedia showed Narita to Lyon in the past 7 days",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "madrid",
+    "lyon"
+   ],
+   "fareUSD": 40,
+   "time": "1h 50m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/mad/lys/madrid-to-lyon",
+   "note": "Lowest one-way fare Expedia showed. easyJet flies it nonstop",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "guatemala",
+    "lyon"
+   ],
+   "fareUSD": 375,
+   "time": "22h",
+   "stops": "2 stops",
+   "source": "https://www.kiwi.com/en/cheap-flights/guatemala-city-guatemala/lyon-france",
+   "note": "Kiwi.com one-way from £281 with 2 stops, about $375",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "seoul",
+    "lyon"
+   ],
+   "fareUSD": 349,
+   "time": "16h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/es/lp/vuelos/icn/lys/seul-a-lyon",
+   "note": "Lowest one-way fare Expedia showed Incheon to Lyon",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "reykjavik",
+    "lyon"
+   ],
+   "fareUSD": 122,
+   "time": "3h 40m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/kef/lys/reykjavik-to-lyon",
+   "note": "Lowest one-way fare Expedia showed Keflavík to Lyon",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "honolulu",
+    "lyon"
+   ],
+   "fareUSD": 438,
+   "time": "26h",
+   "stops": "2 stops",
+   "source": "https://www.expedia.com/lp/flights/hnl/lys/honolulu-to-lyon",
+   "note": "Lowest one-way fare Expedia showed Honolulu to Lyon",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "shanghai",
+    "lyon"
+   ],
+   "fareUSD": 391,
+   "time": "16h",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flights/pvg/lys/shanghai-to-lyon",
+   "note": "Lowest one-way fare Expedia showed Pudong to Lyon",
+   "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "lyon"
+   ],
+   "fareUSD": 99,
+   "time": "1h 10m",
+   "stops": "Nonstop",
+   "source": "https://www.expedia.com/lp/flights/cdg/lys/paris-to-lyon",
+   "note": "Lowest one-way fare Expedia showed CDG to Lyon. The TGV is often the easier option",
    "checkedOn": "2026-12-07"
   }
  ],
