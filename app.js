@@ -361,7 +361,7 @@ function renderCard() {
   const priceBig = lm.price ? money(c, lm.price) : "Free";
   const priceSmall = lm.price
     ? (c.currency === "USD" ? "per person" : `about ${usd(eachUSD)} per person`)
-    : lm.priceNote.replace(/^Free,?\s*/, "") || "no ticket needed";
+    : lm.priceNote.replace(/^Free[.,]?\s*/, "") || "no ticket needed";
   const afterLine = added && Math.abs(extra) < 0.5 ? `Already in your plan. Trip total ${usd(now)}.`
     : over > 0 ? `This puts the trip ${usd(over)} over budget.`
     : `Trip total after this: ${usd(after)} of ${usd(trip.budget)}${extra > groupUSD + 0.5 ? `, including ${usd(extra - groupUSD)} for the flights and nights it adds` : ""}.`;

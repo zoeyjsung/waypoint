@@ -1033,6 +1033,281 @@
      "viewDistance": 100
     }
    ]
+  },
+  {
+   "id": "seoul",
+   "name": "Seoul",
+   "localName": "서울",
+   "country": "South Korea",
+   "lat": 37.57,
+   "lon": 126.98,
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "usdPerUnit": 0.000746,
+   "hour": "Blue hour",
+   "glass": "dark",
+   "poster": "seoul.webp",
+   "airport": "ICN",
+   "stay": {
+    "nightlyUSD": 134,
+    "what": "3-star hotel, average night on KAYAK",
+    "source": "https://www.kayak.com/Seoul-Hotels_3-stars.Hts.35982.hotel.ksp",
+    "search": "Seoul,South-Korea"
+   },
+   "scene": {
+    "model": "seoul.scene.json",
+    "sky": [
+     [
+      0.0,
+      "#F7A7BE"
+     ],
+     [
+      0.07,
+      "#E58CC0"
+     ],
+     [
+      0.17,
+      "#A777D8"
+     ],
+     [
+      0.32,
+      "#5C5ED8"
+     ],
+     [
+      0.55,
+      "#3440BE"
+     ],
+     [
+      0.85,
+      "#232A93"
+     ],
+     [
+      1.0,
+      "#232A93"
+     ]
+    ],
+    "fog": {
+     "color": "#B58AD8",
+     "density": 0.0011
+    },
+    "lights": [
+     {
+      "color": "#FFB3CF",
+      "intensity": 2.4,
+      "from": [
+       0.6,
+       0.35,
+       0.5
+      ]
+     },
+     {
+      "color": "#8C9BFF",
+      "intensity": 1.6,
+      "from": [
+       -0.4,
+       0.8,
+       -0.6
+      ]
+     }
+    ],
+    "hemi": {
+     "sky": "#9FA8FF",
+     "ground": "#E58CB0",
+     "intensity": 0.9
+    },
+    "exposure": 1.0,
+    "bloom": {
+     "strength": 0.55,
+     "radius": 0.5,
+     "threshold": 0.9
+    },
+    "camera": {
+     "position": [
+      40.0,
+      44.0,
+      62.0
+     ],
+     "target": [
+      -24.0,
+      6.0,
+      -240.0
+     ],
+     "hfov": 69.4
+    },
+    "night": true,
+    "orbit": {
+     "zoomOut": 2.2,
+     "up": 0.7
+    }
+   },
+   "landmarks": [
+    {
+     "id": "gwanghwamun",
+     "name": "Gwanghwamun Gate",
+     "localName": "광화문",
+     "kind": "Palace gate",
+     "about": "The main gate of Gyeongbokgung, first built in 1395. Royal guards change shifts in front of it in full Joseon dress.",
+     "pin": [
+      0,
+      26,
+      -200
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free. Guard changing at 10:00 and 14:00, 20 minutes each",
+     "viewDistance": 70,
+     "source": "https://koreatriptips.com/en/festivals-events-performances/292853.html"
+    },
+    {
+     "id": "gyeongbokgung",
+     "name": "Gyeongbokgung Palace",
+     "localName": "경복궁",
+     "kind": "Palace",
+     "about": "The biggest of Seoul's five Joseon palaces. Geunjeongjeon, the throne hall, sits on a two-level stone terrace behind the gate.",
+     "pin": [
+      0,
+      30,
+      -330
+     ],
+     "hours": 2.0,
+     "price": 3000,
+     "priceNote": "₩3,000 adults. Free in hanbok. 9:00 to 17:00 Nov to Feb, closed Tuesdays",
+     "viewDistance": 90,
+     "source": "https://www.trvlogue.com/en/gyeongbokgung-docent-tour-guide"
+    },
+    {
+     "id": "admiral-yi",
+     "name": "Admiral Yi Sun-sin Statue",
+     "localName": "이순신 장군 동상",
+     "kind": "Monument",
+     "about": "The admiral who beat the Japanese navy in the 1590s with turtle ships. He stands in armor at the front of Gwanghwamun Square.",
+     "pin": [
+      0,
+      24,
+      -60
+     ],
+     "hours": 0.25,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 40
+    },
+    {
+     "id": "sejong",
+     "name": "King Sejong Statue",
+     "localName": "세종대왕 동상",
+     "kind": "Monument",
+     "about": "The king who created Hangul in the 1440s, seated in gold in the middle of Gwanghwamun Square.",
+     "pin": [
+      0,
+      11,
+      -125
+     ],
+     "hours": 0.5,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 40
+    },
+    {
+     "id": "cheonggyecheon",
+     "name": "Cheonggyecheon Stream",
+     "localName": "청계천",
+     "kind": "Walk",
+     "about": "A stream that runs under downtown below street level. It was paved over for decades and opened back up in 2005. Cross on the stepping stones.",
+     "pin": [
+      0,
+      3,
+      28
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 45
+    },
+    {
+     "id": "bukchon",
+     "name": "Bukchon Hanok Village",
+     "localName": "북촌한옥마을",
+     "kind": "Neighborhood",
+     "about": "Hundreds of traditional hanok houses on the hill between two palaces. People live here, so the busiest lanes are closed to tourists outside visiting hours.",
+     "pin": [
+      200,
+      22,
+      -260
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free. Tourists 10:00 to 17:00 only, fines after",
+     "viewDistance": 80,
+     "source": "https://www.koreajoongangdaily.com/korea/seouls-bukchon-hanok-village-to-enforce-tourism-curfew-from-saturday/12106893"
+    },
+    {
+     "id": "myeongdong",
+     "name": "Myeongdong",
+     "localName": "명동",
+     "kind": "Shopping street",
+     "about": "Seoul's main shopping street. Skincare shops all day and street food stalls from late afternoon.",
+     "pin": [
+      -130,
+      22,
+      -175
+     ],
+     "hours": 1.5,
+     "price": 0,
+     "priceNote": "Free to walk. Street food extra",
+     "viewDistance": 50
+    },
+    {
+     "id": "sungnyemun",
+     "name": "Sungnyemun",
+     "localName": "숭례문",
+     "kind": "City gate",
+     "about": "Seoul's old south gate, also called Namdaemun. It burned in 2008 and reopened in 2013 after five years of rebuilding by hand.",
+     "pin": [
+      -150,
+      20,
+      -30
+     ],
+     "hours": 0.25,
+     "price": 0,
+     "priceNote": "Free",
+     "viewDistance": 45
+    },
+    {
+     "id": "station284",
+     "name": "Culture Station Seoul 284",
+     "localName": "문화역서울284",
+     "kind": "Gallery",
+     "about": "The old Seoul Station from 1925, red brick with a green dome. It closed as a station in 2004 and now holds free exhibitions.",
+     "pin": [
+      -205,
+      24,
+      -110
+     ],
+     "hours": 1.0,
+     "price": 0,
+     "priceNote": "Free. Closed Mondays and between exhibitions",
+     "viewDistance": 55,
+     "source": "https://english.visitseoul.net/attractions/Culture-Station-Seoul-284/ENP000450"
+    },
+    {
+     "id": "n-tower",
+     "name": "N Seoul Tower",
+     "localName": "N서울타워",
+     "kind": "Observation deck",
+     "about": "The tower on top of Namsan. Take the cable car or walk up, then ride to the observatory for the whole city. The plaza and love locks are free.",
+     "pin": [
+      -300,
+      182,
+      -520
+     ],
+     "hours": 1.5,
+     "price": 29000,
+     "priceNote": "₩29,000 adults on site. Observatory closed for work Jan 1 to Mar 31, 2027",
+     "viewDistance": 200,
+     "source": "https://www.seoultourism.org/n-seoul-tower-guide/",
+     "lookY": 160
+    }
+   ]
   }
  ],
  "flightsCheckedOn": "2026-11-30",
@@ -1208,17 +1483,21 @@
    "source": "https://www.kayak.com/flight-routes/Guatemala-City-La-Aurora-GUA/Paris-Charles-de-Gaulle-CDG",
    "note": "Lowest one-way fare KAYAK found in the last 3 days (Guatemala City to Paris). No nonstop; time is an estimate",
    "checkedOn": "2026-12-07"
+  },
+  {
+   "between": [
+    "paris",
+    "seoul"
+   ],
+   "fareUSD": 471,
+   "time": "15h 45m",
+   "stops": "1 stop",
+   "source": "https://www.expedia.com/lp/flight-routes/air-china-from-roissy-charles-de-gaulle-to-incheon-intl/ca/cdg/icn",
+   "note": "Lowest one-way Air China fare Expedia showed CDG to Incheon for Dec 3 to 10",
+   "checkedOn": "2026-12-07"
   }
  ],
  "origins": [
-  {
-   "id": "seoul",
-   "name": "Seoul",
-   "country": "South Korea",
-   "airport": "ICN",
-   "lat": 37.57,
-   "lon": 126.98
-  },
   {
    "id": "paris",
    "name": "Paris",

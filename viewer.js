@@ -389,7 +389,7 @@ export async function createViewer(stage, data, hooks = {}) {
 
   function focusLandmark(lm) {
     const pin = v3(lm.pin);
-    const target = new THREE.Vector3(pin.x, pin.y * 0.62, pin.z);
+    const target = new THREE.Vector3(pin.x, lm.lookY ?? pin.y * 0.62, pin.z);   // lookY: for things on a hill
     const dist = lm.viewDistance || Math.max(34, pin.y * 1.25);
     const away = v3(city.data.scene.camera.position).sub(target); away.y = 0; away.normalize();
     const pos = target.clone().add(away.multiplyScalar(dist)).add(new THREE.Vector3(0, dist * 0.22, 0));
