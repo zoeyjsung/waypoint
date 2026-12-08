@@ -316,7 +316,7 @@ function openSheet(id) { $(id).hidden = false; $(id).querySelector("button.solid
 function closeSheet(id) { $(id).hidden = true; }
 $("#help").addEventListener("click", () => openSheet("#howto"));
 $("#howOpen").addEventListener("click", () => openSheet("#howto"));
-$("#howClose").addEventListener("click", () => { closeSheet("#howto"); try { localStorage.setItem("waypoint-howto", "1"); } catch (e) {} });
+$("#howClose").addEventListener("click", () => { closeSheet("#howto"); try { sessionStorage.setItem("waypoint-howto", "1"); } catch (e) {} });
 $("#privacyOpen").addEventListener("click", () => openSheet("#privacy"));
 $("#privClose").addEventListener("click", () => closeSheet("#privacy"));
 for (const id of ["#howto", "#privacy"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) closeSheet(id); });
@@ -585,7 +585,7 @@ function startApp() {
   sel = origin(); viewer.highlight(sel.id);
   renderChrome(); buildPins(); renderTrip(); pinsOn = true;
   viewer.flyGlobe(sel.lat, sel.lon, GLOBE_DIST, 1.6);
-  let seen = false; try { seen = !!localStorage.getItem("waypoint-howto"); } catch (e) {}
+  let seen = false; try { seen = !!sessionStorage.getItem("waypoint-howto"); } catch (e) {}
   if (!seen) setTimeout(() => openSheet("#howto"), 900);
   if (!location.hash) setHash("globe");
 }
